@@ -73,140 +73,125 @@
 <body>
   <main>
     <header>
-      <h1>SOICT 2026 presentation</h1>
+      <h1>SOICT 2026 three-minute talk</h1>
       <p>Team CAAITE PTIT</p>
     </header>
     <details>
       <summary>Jump to a slide</summary>
       <ol>
         <li><a href="#slide-1">Opening</a></li>
-        <li><a href="#slide-2">Two kinds of test</a></li>
-        <li><a href="#slide-3">Passengers and parcels</a></li>
-        <li><a href="#slide-4">A route through the problem</a></li>
-        <li><a href="#slide-5">Finding routes and combining them</a></li>
-        <li><a href="#slide-6">One route is one column</a></li>
-        <li><a href="#slide-7">Set packing</a></li>
-        <li><a href="#slide-8">When the pool runs out of room</a></li>
-        <li><a href="#slide-9">The three modes</a></li>
-        <li><a href="#slide-10">Building the route pool</a></li>
-        <li><a href="#slide-11">Proving the best packing</a></li>
-        <li><a href="#slide-12">Finding routes with annealing</a></li>
-        <li><a href="#slide-13">Using prices to find routes</a></li>
-        <li><a href="#slide-14">Recombining routes</a></li>
-        <li><a href="#slide-15">What changed between submissions</a></li>
+        <li><a href="#slide-2">The puzzle</a></li>
+        <li><a href="#slide-3">Why the routes matter</a></li>
+        <li><a href="#slide-4">The taxi rules</a></li>
+        <li><a href="#slide-5">Two jobs</a></li>
+        <li><a href="#slide-6">A complete route</a></li>
+        <li><a href="#slide-7">Choosing what fits</a></li>
+        <li><a href="#slide-8">When routes get long</a></li>
+        <li><a href="#slide-9">Three cases</a></li>
+        <li><a href="#slide-10">Building routes</a></li>
+        <li><a href="#slide-11">Ruling out weaker plans</a></li>
+        <li><a href="#slide-12">Finding new routes</a></li>
+        <li><a href="#slide-13">A better candidate</a></li>
+        <li><a href="#slide-14">Combining routes</a></li>
+        <li><a href="#slide-15">What changed the score</a></li>
         <li><a href="#slide-16">Results</a></li>
         <li><a href="#slide-17">Closing</a></li>
       </ol>
     </details>
     <section id="slide-1" aria-labelledby="heading-1">
       <h2 id="heading-1">Slide 1. Opening</h2>
-      <p>Good evening, everyone. I&#x27;m <mark>Đặng Hữu Hiệu</mark> from team <mark>CAAITE PTIT</mark> at the Posts and Telecommunications Institute of Technology. Today I&#x27;ll explain how we planned taxi routes for both <mark>passengers and parcels</mark>. Our final submission scored <mark>513,719 points</mark> and placed <mark>third out of 41 teams</mark>.</p>
+      <p>Good evening. I&#x27;m <mark>Đặng Hữu Hiệu</mark> from team CAAITE PTIT. How do you plan a taxi fleet that carries both <mark>passengers and parcels</mark>?</p>
     </section>
 
     <section id="slide-2" aria-labelledby="heading-2">
-      <h2 id="heading-2">Slide 2. Two kinds of test</h2>
-      <p>On <mark>28 tests</mark>, our solver finished in under <mark>one and a half seconds</mark>. It found a <mark>complete set of routes</mark> and proved that no better plan existed, under the travel-time assumption we use to prune the search.</p>
-      <p><mark>Ten other tests</mark> used the full <mark>280-second search budget</mark>. For those, we kept the best plan we found. The last of the 39 instances was the <mark>ungraded example</mark>. The difference between the fast tests and the ones that ran to the time limit shaped how we built the solver.</p>
+      <h2 id="heading-2">Slide 2. The puzzle</h2>
+      <p>Our solver proved <mark>28 answers optimal</mark> in under <mark>a second and a half</mark> each. Ten tests used the <mark>full budget</mark>.</p>
     </section>
 
     <section id="slide-3" aria-labelledby="heading-3">
-      <h2 id="heading-3">Slide 3. Passengers and parcels</h2>
-      <p>The rules are different for passengers and parcels. Once a taxi picks up a passenger, its next stop has to be that <mark>passenger&#x27;s destination</mark>. <mark>A parcel can stay on board</mark> while the taxi serves other requests. The route on the next slide shows how those two rules work together.</p>
+      <h2 id="heading-3">Slide 3. Why the routes matter</h2>
+      <p>The difference starts with <mark>what a taxi can carry</mark>.</p>
     </section>
 
     <section id="slide-4" aria-labelledby="heading-4">
-      <h2 id="heading-4">Slide 4. A route through the problem</h2>
-      <p>This taxi leaves its depot and <mark>picks up parcel A</mark>. Next it picks up passenger X and <mark>takes X straight to the destination</mark>. Parcel A stays on board the whole time. The taxi then picks up parcel B and delivers both parcels.</p>
-      <p>The taxi has to respect its <mark>parcel capacity</mark>, the <mark>pickup windows</mark> and the <mark>parcel delivery windows</mark>. It can wait if it arrives early. It can also <mark>turn down any request</mark>. We choose the routes that give the <mark>highest total revenue after travel costs</mark>, with <mark>300 seconds</mark> per test.</p>
+      <h2 id="heading-4">Slide 4. The taxi rules</h2>
+      <p>Passengers <mark>go straight</mark> to their destination. Parcels can <mark>stay on board</mark> between stops. We choose the trips that earn the most <mark>after travel costs</mark>.</p>
     </section>
 
     <section id="slide-5" aria-labelledby="heading-5">
-      <h2 id="heading-5">Slide 5. Finding routes and combining them</h2>
-      <p>That gives us two jobs. First, we <mark>find routes</mark> that a taxi can actually drive and save them in a <mark>shared pool</mark>. Then we choose a set of routes from the pool for the whole fleet. Each of our three modes uses that same pool.</p>
+      <h2 id="heading-5">Slide 5. Two jobs</h2>
+      <p>We split the work into <mark>finding routes</mark> and <mark>combining them</mark>.</p>
     </section>
 
     <section id="slide-6" aria-labelledby="heading-6">
-      <h2 id="heading-6">Slide 6. One route is one column</h2>
-      <p>We call each route a column because that&#x27;s how it appears in the model. The route we just saw has a <mark>one in the row for its taxi</mark> and in the rows for <mark>parcel A, passenger X and parcel B</mark>. Its profit is what those three requests pay, <mark>minus the cost of the drive</mark>.</p>
-      <p>A taxi might be able to serve the <mark>same requests</mark> in several orders. Those orders conflict with the same competing routes, so we keep the one with the <mark>highest profit</mark>.</p>
+      <h2 id="heading-6">Slide 6. A complete route</h2>
+      <p>Each route is a complete plan for <mark>one taxi</mark>.</p>
     </section>
 
     <section id="slide-7" aria-labelledby="heading-7">
-      <h2 id="heading-7">Slide 7. Set packing</h2>
-      <p>Once the routes are in the pool, the model decides which ones to use. Each route has a <mark>zero-or-one variable</mark>. We maximise the sum of the chosen profits. Each taxi can run <mark>at most one route</mark>, and each request can be served <mark>at most once</mark>.</p>
-      <p>The graph shows why choosing by profit alone can fail. Route one <mark>earns 14</mark> and conflicts with all three others. Routes two and three can run together and <mark>earn 19</mark>. That leaves <mark>request B unserved</mark>, which the rules allow.</p>
+      <h2 id="heading-7">Slide 7. Choosing what fits</h2>
+      <p>Here, the route <mark>worth 14</mark> blocks all the others. Two smaller routes <mark>fit together and earn 19</mark>.</p>
     </section>
 
     <section id="slide-8" aria-labelledby="heading-8">
-      <h2 id="heading-8">Slide 8. When the pool runs out of room</h2>
-      <p>When each taxi can serve only a few requests, we can often finish listing the routes. As routes get longer, there are many more sets of requests and visiting orders to check. We flag a long-route instance when enumeration was cut short and we already found a route with <mark>at least eight requests</mark>.</p>
-      <p>On <mark>39 generated tests</mark> with short routes, annealing alone scored <mark>4.5 percent below</mark> the exact method. On <mark>13 generated tests</mark> with long routes, it scored <mark>25.1 percent higher</mark>.</p>
+      <h2 id="heading-8">Slide 8. When routes get long</h2>
+      <p>Long routes have <mark>too many possible orders</mark> to list in time.</p>
       <p class="cue">[Click]</p>
-      <p>So we use the <mark>result of enumeration</mark> to decide what the solver does next.</p>
+      <p>So the solver <mark>changes tactics</mark> when the list is incomplete.</p>
     </section>
 
     <section id="slide-9" aria-labelledby="heading-9">
-      <h2 id="heading-9">Slide 9. The three modes</h2>
-      <p>The <mark>top row</mark> of this diagram finds routes and adds them to the pool. The <mark>bottom row</mark> combines them. We aim to stop searching at <mark>280 seconds</mark>, leaving a margin before the judge&#x27;s limit.</p>
+      <h2 id="heading-9">Slide 9. Three cases</h2>
       <p class="cue">[Click]</p>
-      <p>In <mark>mode A</mark>, enumeration finishes, so we solve the packing over the <mark>complete pool</mark>.</p>
+      <p>With a <mark>complete list</mark>, we can <mark>prove the best plan</mark>.</p>
       <p class="cue">[Click]</p>
-      <p>In <mark>mode B</mark>, the pool is incomplete and we&#x27;ve already seen a long route. We use <mark>annealing</mark> to find more routes, then run <mark>column generation and polish</mark> before recombining them.</p>
+      <p>For <mark>long routes</mark>, we search for <mark>more options</mark>.</p>
       <p class="cue">[Click]</p>
-      <p>In <mark>mode C</mark>, enumeration was cut short but the routes we&#x27;ve seen are still short. We <mark>solve the packing first</mark> and use the best plan from that search to start <mark>annealing</mark>.</p>
+      <p>For short routes with an <mark>incomplete list</mark>, we combine <mark>both methods</mark>.</p>
     </section>
 
     <section id="slide-10" aria-labelledby="heading-10">
-      <h2 id="heading-10">Slide 10. Building the route pool</h2>
-      <p>The first block runs a <mark>depth-first search</mark> from each taxi&#x27;s depot. At each step, the taxi can start an unused request or deliver a parcel already on board. When the taxi has <mark>no parcel left to deliver</mark>, we can save the route if it earns a profit.</p>
-      <p>If the direct trip to a parcel&#x27;s destination would <mark>arrive too late</mark>, we can cut that branch. This check assumes travel times satisfy the <mark>triangle inequality</mark>. To find useful routes early, we start by trying only a few of the earliest reachable requests. We <mark>double that number</mark> in later passes and give each taxi a share of the remaining time. We aim to keep about <mark>800,000 columns</mark> in this phase, favouring short, profitable routes when we need to trim the pool.</p>
+      <h2 id="heading-10">Slide 10. Building routes</h2>
+      <p>We build routes <mark>one stop at a time</mark>.</p>
     </section>
 
     <section id="slide-11" aria-labelledby="heading-11">
-      <h2 id="heading-11">Slide 11. Proving the best packing</h2>
-      <p>Back to our four-route example. Greedy gives us a <mark>feasible plan worth 14</mark>. If each taxi takes its favourite route independently, they can earn <mark>up to 26</mark> in the relaxed problem. Charging <mark>five for request B</mark> and adding that price back once lowers the <mark>upper bound to 24</mark>.</p>
-      <p><mark>Branch-and-bound</mark> fixes one taxi at a time. When we find routes two and three together, our best feasible profit <mark>rises to 19</mark>. If taxi one stays idle, the most its branch can earn is 12, so we cut it. Since profits are integers, a branch has to <mark>reach at least 20</mark> to beat our plan.</p>
-      <p>Once every branch is explored or cut, 19 is <mark>optimal over this pool</mark>. If the <mark>pool is complete</mark>, that also proves the answer for the original problem. If the first search runs out of time, we can use a large neighbourhood search and an LP phase with <mark>clique cuts</mark> and further branching.</p>
+      <h2 id="heading-11">Slide 11. Ruling out weaker plans</h2>
+      <p>If a choice can&#x27;t <mark>beat our best plan</mark>, we skip it.</p>
     </section>
 
     <section id="slide-12" aria-labelledby="heading-12">
-      <h2 id="heading-12">Slide 12. Finding routes with annealing</h2>
-      <p>For long routes, we start from a feasible plan and take out some requests. Often we <mark>remove a short string</mark> of nearby requests. Then we try to insert requests again. With <mark>regret-2 insertion</mark>, we start with the request that would lose the most if its best spot were taken.</p>
-      <p>Each stop stores its <mark>latest feasible start time</mark>. That lets us test an insertion position without replaying the rest of the route. Sometimes we <mark>accept a worse plan</mark> so we can get away from a local optimum. We do this less often as the <mark>temperature falls</mark>.</p>
-      <p>We save routes from each new best plan and <mark>take snapshots</mark> of the current plan. A route from a weaker plan may still fit well with routes we find later.</p>
+      <h2 id="heading-12">Slide 12. Finding new routes</h2>
+      <p>We <mark>take requests out</mark> and try putting them back in <mark>different places</mark>.</p>
     </section>
 
     <section id="slide-13" aria-labelledby="heading-13">
-      <h2 id="heading-13">Slide 13. Using prices to find routes</h2>
-      <p>The next block uses a <mark>linear programming relaxation</mark>, or LP, to put a <mark>price on each request and each taxi</mark>. We subtract those prices from a route&#x27;s profit to see whether it&#x27;s worth adding to the LP.</p>
-      <p>Look at taxi three. <mark>Route X earns 15</mark>, but request A costs 12 and the taxi costs four. <mark>Route Y earns 13</mark> and serves B and C, which have lower prices.</p>
+      <h2 id="heading-13">Slide 13. A better candidate</h2>
+      <p>Prices account for <mark>competition over requests and taxis</mark>.</p>
       <p class="cue">[Click]</p>
-      <p>After subtracting the prices, X is worth <mark>minus one</mark> and Y is worth <mark>plus four</mark>. Y is the more promising column. We use annealing to look for such routes one taxi at a time. Since the search can miss a route with <mark>positive reduced profit</mark>, it can&#x27;t certify an <mark>upper bound</mark> for the whole problem.</p>
+      <p>With those prices, <mark>route Y</mark> is the stronger candidate.</p>
     </section>
 
     <section id="slide-14" aria-labelledby="heading-14">
-      <h2 id="heading-14">Slide 14. Recombining routes</h2>
-      <p>We turn the <mark>final LP solution</mark> into a feasible plan and run a short annealing pass at a <mark>lower temperature</mark>. Starting from this plan gives us a different set of routes to work with.</p>
-      <p>Each bar here is a taxi route. Its length is the profit and its colour shows which phase found it. The final plan can <mark>mix all three colours</mark>. The crossed-out bar would clash with a route already chosen because they both serve <mark>the same request</mark>.</p>
-      <p>In the <mark>last 30 seconds</mark>, we free up to <mark>seven taxis</mark> at a time and pick routes for them again from the pool. This step alone improved profit by up to <mark>2.4 percent</mark> on one test.</p>
+      <h2 id="heading-14">Slide 14. Combining routes</h2>
+      <p>Then we combine routes <mark>found at different times</mark> into <mark>one plan</mark>.</p>
     </section>
 
     <section id="slide-15" aria-labelledby="heading-15">
-      <h2 id="heading-15">Slide 15. What changed between submissions</h2>
-      <p>We submitted <mark>five versions</mark> in Round 2. The first listed routes and ran the <mark>exact packing solver</mark>. The biggest improvement came when we gave the solver a way to <mark>find long routes</mark> after enumeration had been cut short.</p>
+      <h2 id="heading-15">Slide 15. What changed the score</h2>
+      <p>The <mark>biggest gain</mark> came when we started looking for <mark>long routes</mark>.</p>
     </section>
 
     <section id="slide-16" aria-labelledby="heading-16">
       <h2 id="heading-16">Slide 16. Results</h2>
-      <p>The first submission scored <mark>410,094 points</mark>.</p>
+      <p>Our first version scored about <mark>410,000 points</mark>.</p>
       <p class="cue">[Click]</p>
-      <p>With the long-route mode, that rose to <mark>509,807</mark>, a gain of <mark>24.3 percent</mark>. The increase came from <mark>eight of the ten tests</mark> that used the full budget.</p>
-      <p>The <mark>third submission</mark> added annealing after exact packing, and the fourth <mark>saved snapshots</mark>. In the fifth, we added <mark>column generation and polish</mark>. We checked these smaller gains on the <mark>same test instances and random seeds</mark>. Our final score was <mark>513,719</mark>.</p>
+      <p>Searching for long routes raised the score by <mark>24.3 percent</mark>. We finished <mark>third out of 41 teams</mark>.</p>
     </section>
 
     <section id="slide-17" aria-labelledby="heading-17">
       <h2 id="heading-17">Slide 17. Closing</h2>
-      <p>Thank you for listening. We&#x27;re happy to take <mark>your questions</mark>.</p>
+      <p>On the hardest tests, finding <mark>routes that fit together</mark> made the difference. Thank you.</p>
     </section>
   </main>
 </body>
