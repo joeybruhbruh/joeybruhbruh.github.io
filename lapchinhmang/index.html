@@ -178,7 +178,7 @@ button, label, input { touch-action: manipulation; }
 .options { display: grid; gap: .625rem; margin: 0; padding: 0; list-style: none; }
 .option {
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
   align-items: start;
   gap: .875rem;
   width: 100%;
@@ -210,7 +210,6 @@ button, label, input { touch-action: manipulation; }
   transition: background-color .15s, color .15s;
 }
 .option-text { min-width: 0; padding-top: .05rem; overflow-wrap: anywhere; }
-.mark { padding-top: .175rem; font-size: .8125rem; font-weight: 650; line-height: 1.4; white-space: nowrap; }
 .option.is-selected {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -224,14 +223,12 @@ button, label, input { touch-action: manipulation; }
   box-shadow: inset 0 0 0 1px var(--ok);
 }
 .option.is-correct .num { background: var(--ok); color: #fff; }
-.option.is-correct .mark { color: var(--ok); }
 .option.is-wrong {
   border-color: var(--bad);
   background: var(--bad-soft);
   box-shadow: inset 0 0 0 1px var(--bad);
 }
 .option.is-wrong .num { background: var(--bad); color: #fff; }
-.option.is-wrong .mark { color: var(--bad); }
 .option.is-dim { border-color: var(--line); background: transparent; color: var(--muted); }
 .option.is-dim .num { background: var(--surface-2); color: var(--muted); }
 .feedback {
@@ -554,7 +551,6 @@ body.intro-open { overflow: hidden; }
   .bar { padding-top: .95rem; }
   .option { grid-template-columns: 1.65rem minmax(0, 1fr); gap: .75rem; padding: .8rem .85rem; font-size: 1rem; }
   .num { width: 1.65rem; height: 1.65rem; font-size: .8125rem; }
-  .mark { grid-column: 2; padding-top: 0; white-space: normal; }
   .actions { flex-direction: column; align-items: stretch; gap: .9rem; }
   .actions .btn { width: 100%; }
   .hints { justify-content: center; }
@@ -642,6 +638,17 @@ body.intro-open { overflow: hidden; }
     return out;
   }
 
+  function shuffledOptionOrder(q) {
+    return shuffle(q.options.map((o) => o.id));
+  }
+
+  function normalizeOptionOrder(q, order) {
+    if (!Array.isArray(order) || order.length !== q.options.length) return null;
+    const valid = new Set(q.options.map((o) => o.id));
+    if (new Set(order).size !== order.length || !order.every((id) => valid.has(id))) return null;
+    return [...order];
+  }
+
   function normalizeSession(raw) {
     if (!raw || !Array.isArray(raw.ids)) return null;
     if (!raw.ids.length || raw.ids.some((id) => !byId.has(id))) return null;
@@ -657,8 +664,14 @@ body.intro-open { overflow: hidden; }
         };
       }
     }
+    const optionOrder = {};
+    for (const id of raw.ids) {
+      if (optionOrder[id]) continue;
+      const q = byId.get(id);
+      optionOrder[id] = normalizeOptionOrder(q, raw.optionOrder?.[id]) || shuffledOptionOrder(q);
+    }
     const index = Number.isInteger(raw.index) ? Math.min(Math.max(raw.index, 0), raw.ids.length) : 0;
-    return { ids: raw.ids, index, answers, practice: raw.practice === true };
+    return { ids: raw.ids, index, answers, practice: raw.practice === true, optionOrder };
   }
 
   const stored = readStore();
@@ -677,6 +690,33 @@ body.intro-open { overflow: hidden; }
   let navOpen = false;
 
   const currentQuestion = () => (session ? byId.get(session.ids[session.index]) || null : null);
+  const optionsFor = (q) => {
+    const order = session?.optionOrder?.[q.id];
+    if (!Array.isArray(order) || order.length !== q.options.length) return q.options;
+    const map = new Map(q.options.map((o) => [o.id, o]));
+    return order.map((id) => map.get(id)).filter(Boolean);
+  };
+  // Feedback có thể nhắc tới nhãn gốc A-D; đổi sang vị trí số sau khi trộn đáp án.
+  const NO_REMAP = new Set([
+    'dc709c7b-470e-4fc8-8ac6-7a8878e19548:tip',
+    '41c3002b-7c06-49b7-95ab-b13db2a4c225:exp',
+    'eebceac2-9b14-423c-92fd-cbf90aa07585:tip',
+    'ec173ad3-238e-4df8-9117-7f44b8dd48bc:tip',
+    '8e375c9b-d2d4-4404-a5f1-64b82e075be2:tip',
+    'eb6cc145-9ac0-4b2e-ba8b-5c6346f7189f:tip',
+    '7b4ef80a-7aee-423e-8a57-f07a516ccad8:exp',
+    '7b4ef80a-7aee-423e-8a57-f07a516ccad8:note',
+    '7b4ef80a-7aee-423e-8a57-f07a516ccad8:tip',
+    '42598f73-3f8f-4c6f-aba7-4d54d4298ae2:exp',
+    '42598f73-3f8f-4c6f-aba7-4d54d4298ae2:note',
+    '42598f73-3f8f-4c6f-aba7-4d54d4298ae2:tip',
+  ]);
+  const remapLabels = (text, q, field) => {
+    if (!text || NO_REMAP.has(`${q.id}:${field}`)) return text || '';
+    const pos = {};
+    optionsFor(q).forEach((o, i) => { pos[o.label] = String(i + 1); });
+    return String(text).replace(/(?<![A-Za-zÀ-ỹ0-9?\-])[A-D](?![A-Za-zÀ-ỹ0-9?\-])/g, (m) => pos[m] ?? m);
+  };
   const poolSize = (groups) => questions.filter((q) => groups[groupOf(q)]).length;
   const focusPrompt = () => app.querySelector('.prompt')?.focus({ preventScroll: true });
   const focusRetry = () => app.querySelector('.summary .btn-primary')?.focus({ preventScroll: true });
@@ -854,7 +894,7 @@ body.intro-open { overflow: hidden; }
       </section>`;
   }
 
-  function renderTip(tip) {
+  function renderTip(tip, q) {
     if (!tip) return '';
     const list = (items, className) => items.map((s) => `<b class="${className}">“${esc(s)}”</b>`).join(', ');
     const steps = [];
@@ -862,7 +902,7 @@ body.intro-open { overflow: hidden; }
     if (tip.skip) steps.push(`bỏ ${list(tip.skip, 'skip')}`);
     let rule = steps.join('; ');
     if (rule) rule = tip.see ? `Thấy <b>“${esc(tip.see)}”</b> → ${rule}` : rule[0].toUpperCase() + rule.slice(1);
-    return `<div class="tip">${rule ? `<p><strong>Mẹo</strong> ${rule}.</p><p>${esc(tip.tip)}</p>` : `<p><strong>Nhớ</strong> ${esc(tip.tip)}</p>`}</div>`;
+    return `<div class="tip">${rule ? `<p><strong>Mẹo</strong> ${rule}.</p><p>${esc(remapLabels(tip.tip, q, 'tip'))}</p>` : `<p><strong>Nhớ</strong> ${esc(remapLabels(tip.tip, q, 'tip'))}</p>`}</div>`;
   }
 
   function renderCells() {
@@ -905,6 +945,7 @@ body.intro-open { overflow: hidden; }
     if (submitted) selected = new Set(answer.selected);
     const correctIds = new Set(q.correctOptionIds);
     const multi = q.correctOptionIds.length > 1;
+    const qOptions = optionsFor(q);
     const { total, correct: correctTotal } = scoreOf();
     const done = Object.keys(session.answers).length;
     const progress = Math.round((done / total) * 100);
@@ -912,33 +953,28 @@ body.intro-open { overflow: hidden; }
     const metaText = q.excluded || !(q.chapter >= 1 && q.chapter <= 9)
       ? 'Ngoài phạm vi'
       : `Chương ${q.chapter} · ${q.topic || ''}`;
-    const options = q.options.map((o, i) => {
+    const options = qOptions.map((o, i) => {
       const isSelected = selected.has(o.id);
       const isCorrect = correctIds.has(o.id);
       let className = 'option';
-      let mark = '';
       if (submitted) {
         if (isCorrect) className += ' is-correct';
         else if (isSelected) className += ' is-wrong';
         else className += ' is-dim';
-        if (isCorrect && isSelected) mark = 'Bạn chọn, đáp án';
-        else if (isCorrect) mark = 'Đáp án';
-        else if (isSelected) mark = 'Bạn chọn';
       } else if (isSelected) {
         className += ' is-selected';
       }
       return `<li><button type="button" class="${className}" data-option="${i}" aria-pressed="${isSelected}" ${submitted ? 'disabled' : ''}>
         <span class="num">${i + 1}</span>
         <span class="option-text">${esc(o.text)}</span>
-        ${mark ? `<span class="mark">${mark}</span>` : ''}
       </button></li>`;
     }).join('');
     const feedback = submitted ? `
       <div class="feedback">
         <p class="verdict ${answer.correct ? 'ok' : 'bad'}">${answer.correct ? 'Chính xác' : 'Chưa đúng'}</p>
-        ${q.explanation ? `<p class="explain">${esc(q.explanation)}</p>` : ''}
-        ${renderTip(tips[q.id])}
-        ${q.confusionNote ? `<p class="note"><strong>Lưu ý</strong> ${esc(q.confusionNote)}</p>` : ''}
+        ${q.explanation ? `<p class="explain">${esc(remapLabels(q.explanation, q, 'exp'))}</p>` : ''}
+        ${renderTip(tips[q.id], q)}
+        ${q.confusionNote ? `<p class="note"><strong>Lưu ý</strong> ${esc(remapLabels(q.confusionNote, q, 'note'))}</p>` : ''}
       </div>` : '';
     const last = nextUnanswered() === -1;
     const hints = submitted
@@ -996,8 +1032,9 @@ body.intro-open { overflow: hidden; }
   function refreshSelection() {
     const q = currentQuestion();
     if (!q) return;
+    const qOptions = optionsFor(q);
     app.querySelectorAll('[data-option]').forEach((btn) => {
-      const on = selected.has(q.options[Number(btn.dataset.option)].id);
+      const on = selected.has(qOptions[Number(btn.dataset.option)].id);
       btn.classList.toggle('is-selected', on);
       btn.setAttribute('aria-pressed', String(on));
     });
@@ -1008,7 +1045,7 @@ body.intro-open { overflow: hidden; }
   function selectOption(index) {
     const q = currentQuestion();
     if (!q || session.answers[q.id]) return;
-    const option = q.options[index];
+    const option = optionsFor(q)[index];
     if (!option) return;
     if (q.correctOptionIds.length > 1) {
       if (selected.has(option.id)) selected.delete(option.id);
@@ -1028,7 +1065,7 @@ body.intro-open { overflow: hidden; }
     if (correct && !session.practice) mastered.add(q.id);
     save();
     render();
-    live.textContent = `${correct ? 'Chính xác' : 'Chưa đúng'}. ${q.explanation || ''}`;
+    live.textContent = `${correct ? 'Chính xác' : 'Chưa đúng'}. ${remapLabels(q.explanation || '', q, 'exp')}`;
     app.querySelector('[data-action="next"]')?.focus({ preventScroll: true });
   }
 
@@ -1066,11 +1103,15 @@ body.intro-open { overflow: hidden; }
     }
   }
 
+  function optionOrderFor(ids) {
+    return Object.fromEntries(ids.map((id) => [id, shuffledOptionOrder(byId.get(id))]));
+  }
+
   function startSession(nextChoice) {
     const ids = shuffle(questions.filter((q) => nextChoice[groupOf(q)]).map((q) => q.id));
     if (!ids.length) return;
     choice = { ...nextChoice };
-    session = { ids, index: 0, answers: {} };
+    session = { ids, index: 0, answers: {}, optionOrder: optionOrderFor(ids) };
     selected = new Set();
     view = 'quiz';
     save();
@@ -1084,7 +1125,8 @@ body.intro-open { overflow: hidden; }
     if (!session) return;
     const ids = wrongOnly ? session.ids.filter((id) => !session.answers[id]?.correct) : session.ids;
     if (!ids.length) return;
-    session = { ids: shuffle(ids), index: 0, answers: {}, practice: wrongOnly || session.practice };
+    const nextIds = shuffle(ids);
+    session = { ids: nextIds, index: 0, answers: {}, practice: wrongOnly || session.practice, optionOrder: optionOrderFor(nextIds) };
     selected = new Set();
     view = 'quiz';
     save();
@@ -1168,7 +1210,7 @@ body.intro-open { overflow: hidden; }
       }
       if (active?.dataset?.option !== undefined) {
         const index = Number(active.dataset.option);
-        const optionId = q.options[index]?.id;
+        const optionId = optionsFor(q)[index]?.id;
         if (optionId && !selected.has(optionId)) {
           selectOption(index);
           return;
