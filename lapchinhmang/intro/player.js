@@ -4,7 +4,7 @@
   const BPM = 84;
   const LAND_BEAT = 24.5; // Final fff, 17.5 seconds into the recording.
   const GLITCH_BEAT = 18.5; // Row is level and legible.
-  const GLITCH_END_BEAT = LAND_BEAT - BPM/60; // Settle on CH one second before landing.
+  const GLITCH_END_BEAT = LAND_BEAT - 2*BPM/60; // Settle on CH two seconds before landing.
   const EXIT_BEAT = LAND_BEAT + BPM/60; // Hold the pose for one second.
   const cues = [
     [0,0], [.5,.38], [2,1.31],          // sunrise
