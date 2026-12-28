@@ -1,4 +1,25 @@
 (() => {
+  // Quarter beats from the two-sixteenth pickup. Map score positions onto
+  // the camera's existing keyframes so lighting, routes and type stay together.
+  const BPM = 84;
+  const cues = [
+    [0,0], [.5,.38], [2,1.31],          // sunrise
+    [4.5,2.16], [6.5,2.65], [7,2.84],  // Hanoi, then the two bass attacks
+    [8.5,3.25], [12.5,3.92],           // fly along the lettering
+    [16.5,4.85], [19.5,5.47], [20.5,5.91], // metallic sweep
+    [22,6.03], [24.5,6.94],            // scramble, then the fff landing
+    [25.75,7.43], [26.75,8.15],        // curtain over the reverb tail
+  ];
+  function sceneTime(beat) {
+    for (let i=1; i<cues.length; i++) {
+      const [end,to] = cues[i];
+      if (beat > end) continue;
+      const [start,from] = cues[i-1];
+      return from+(to-from)*(beat-start)/(end-start);
+    }
+    return cues.at(-1)[1];
+  }
+
   // Draw without replacement once per play. Absolute times keep the scramble
   // independent of the display refresh rate, including on slower phones.
   function scrambleTrack(start, end, from, to, count) {
@@ -35,29 +56,48 @@
     return library.then(()=>Promise.all(['daymap','nightmap','clouds'].map(loadImage)));
   }
 
-  window.playOrbit = async function(root, signal, onExit) {
+  window.playOrbit = async function(root, signal, onExit, withSound) {
     const canvas = root.querySelector('canvas');
     const change = root.querySelector('.intro-change');
     const scramble = makeScramble();
     const sound = root.querySelector('.intro-sound');
-    const track = new Audio('intro/ident.mp3');
+    const track = new Audio('intro/ident.mp3?v=84');
     track.preload = 'auto';
     track.volume = .72;
     let start, scene, frame, fallback = false, active = false;
-    const elapsed = () => start == null ? 0 : (performance.now()-start)/1000;
+    let position = 0, advancedAt = 0;
+    // While audible, the media playhead is authoritative, even after frame
+    // drops. On mute or playback failure continue from the last painted beat.
+    function elapsed() {
+      const now = performance.now();
+      if (active) {
+        if (track.currentTime > position) advancedAt = now;
+        position = Math.max(position,track.currentTime);
+        if (track.ended || now-advancedAt>1500) mute();
+      } else {
+        position = (now-start)/1000;
+      }
+      return position;
+    }
     function mute() {
+      start = performance.now()-position*1000;
       active = false;
       track.pause();
       sound.setAttribute('aria-pressed','false');
       sound.setAttribute('aria-label','Bật âm thanh');
     }
-    sound.addEventListener('click',()=>{
-      if (active) return mute();
+    function unmute() {
+      advancedAt = performance.now();
       active = true;
       sound.setAttribute('aria-pressed','true');
       sound.setAttribute('aria-label','Tắt âm thanh');
-      track.currentTime = elapsed();
+      track.currentTime = position;
       track.play().catch(mute);
+    }
+    sound.addEventListener('click',()=>active ? mute() : unmute(),{signal});
+    track.addEventListener('error',()=>{
+      if (active) mute();
+      sound.hidden = true;
     },{signal});
     // Keep the rendered frame until the curtain has cleared the viewport.
     root.addEventListener('intro-skip',()=>{
@@ -93,20 +133,32 @@
     if (signal.aborted || root.inert) return;
     start = performance.now();
     root.classList.add('is-playing');
+    if (withSound && !sound.hidden) unmute();
+    let animations;
+    function bindAnimations() {
+      animations = root.querySelector('.intro-stage').getAnimations({subtree:true});
+      for (const animation of animations) animation.pause();
+    }
+    bindAnimations();
     function draw() {
-      const t = elapsed();
+      const beat = elapsed()*BPM/60;
+      const t = sceneTime(beat);
       const state = scramble(t);
-      if (t >= 7.43) onExit();
       if (signal.aborted) return;
       if (!fallback) {
         try { scene.draw(t,state); }
         catch { fallback = true; }
       }
       if (fallback) {
-        root.classList.add('is-flat');
+        if (!root.classList.contains('is-flat')) {
+          root.classList.add('is-flat');
+          bindAnimations();
+        }
         change.textContent = state.text;
         root.classList.toggle('is-glitch',state.glitch);
       }
+      for (const animation of animations) animation.currentTime = t*1000;
+      if (beat >= 25.75 && !root.inert) onExit();
       if (t<7.8) frame=requestAnimationFrame(draw);
     }
     frame=requestAnimationFrame(draw);

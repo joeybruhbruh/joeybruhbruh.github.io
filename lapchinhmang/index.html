@@ -393,6 +393,7 @@ kbd {
   opacity: .82;
   cursor: pointer;
 }
+.intro-sound[hidden] { display: none; }
 .intro-sound:hover { opacity: 1; }
 .intro-sound:focus-visible { outline-color: var(--intro-ink); }
 .intro-sound[aria-pressed="true"] .off,
@@ -715,7 +716,7 @@ body.intro-open { overflow: hidden; }
       {duration,easing,fill:'forwards'}).finished.then(finishIntro,finishIntro);
   }
 
-  function playIntro() {
+  function playIntro(withSound = false) {
     if (intro) return;
     const root = document.createElement('div');
     root.id = 'intro';
@@ -765,8 +766,8 @@ body.intro-open { overflow: hidden; }
       intro.timeout = setTimeout(finishIntro, 1400);
       return;
     }
-    intro.timeout = setTimeout(finishIntro, 11500);
-    window.playOrbit(root, controller.signal, () => dismissIntro(true))
+    intro.timeout = setTimeout(finishIntro, 26000);
+    window.playOrbit(root, controller.signal, () => dismissIntro(true), withSound)
       .catch(() => { if (!controller.signal.aborted) finishIntro(); });
   }
 
@@ -811,7 +812,8 @@ body.intro-open { overflow: hidden; }
     const resume = session
       ? '<button type="button" class="link-btn" data-action="resume">Tiếp tục phiên hiện tại</button>'
       : '';
-    const replay = '<div class="picker-replay"><button type="button" class="link-btn" data-action="replay-intro">Xem lại intro</button></div>';
+    const replayLabel = prefersReducedMotion() ? 'Xem lại intro' : 'Xem lại intro có âm thanh';
+    const replay = `<div class="picker-replay"><button type="button" class="link-btn" data-action="replay-intro">${replayLabel}</button></div>`;
     app.innerHTML = `
       <section class="page picker">
         <h1 class="title" tabindex="-1">Chọn bộ câu</h1>
@@ -1104,7 +1106,7 @@ body.intro-open { overflow: hidden; }
       skipIntro = false;
       save();
       render();
-      playIntro();
+      playIntro(true);
     }
   });
 
