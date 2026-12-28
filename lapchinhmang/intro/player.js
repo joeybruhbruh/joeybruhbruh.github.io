@@ -3,7 +3,8 @@
   // the camera's existing keyframes so lighting, routes and type stay together.
   const BPM = 84;
   const LAND_BEAT = 24.5; // Final fff, 17.5 seconds into the recording.
-  const GLITCH_BEAT = 18.5; // Row is level and legible; scramble until the landing.
+  const GLITCH_BEAT = 18.5; // Row is level and legible.
+  const GLITCH_END_BEAT = LAND_BEAT - .5; // Settle on CH half a beat before landing.
   const EXIT_BEAT = LAND_BEAT + BPM/60; // Hold the pose for one second.
   const cues = [
     [0,0], [.5,.38], [2,1.31],          // sunrise
@@ -33,11 +34,11 @@
       picks[Math.floor((beat-start)/(end-start)*count)];
   }
   function makeTitleTrack() {
-    const left = scrambleTrack(GLITCH_BEAT,LAND_BEAT-.125,'T','C',22);
-    const right = scrambleTrack(GLITCH_BEAT+.125,LAND_BEAT,'R','H',27);
+    const left = scrambleTrack(GLITCH_BEAT,GLITCH_END_BEAT-.125,'T','C',22);
+    const right = scrambleTrack(GLITCH_BEAT+.125,GLITCH_END_BEAT,'R','H',27);
     return beat => ({
       text:left(beat)+right(beat),
-      glitch:beat>=GLITCH_BEAT && beat<LAND_BEAT,
+      glitch:beat>=GLITCH_BEAT && beat<GLITCH_END_BEAT,
       phase:Math.floor((beat-GLITCH_BEAT)*10),
       sweep:Math.max(0,Math.min(1,(beat-LAND_BEAT)/(EXIT_BEAT-LAND_BEAT))),
     });
