@@ -25,6 +25,7 @@ window.createOrbitScene = function (canvas, textures) {
   const up = new T.Vector3();
   const tangent = new T.Vector3();
   const radial = new T.Vector3();
+  const earthInRig = new T.Vector3();
   let width, height;
   function resize() {
     const scale = Math.min(devicePixelRatio,2,Math.sqrt(1650000/(innerWidth*innerHeight)));
@@ -83,9 +84,9 @@ window.createOrbitScene = function (canvas, textures) {
       network(t,focal,dim);
       rig.quaternion.copy(camera.quaternion);
       rig.rotateZ(-.25*(1-ease(3.05,5.16,t)));
-      const scale = title(t,width,height,distance,focal,ease,state);
-      rig.scale.setScalar(scale);
-      rig.position.copy(camera.position).addScaledVector(camera.getWorldDirection(tangent),distance*scale);
+      rig.position.copy(camera.position);
+      rig.worldToLocal(earthInRig.copy(origin));
+      title(t,width,height,distance,focal,ease,state,earthInRig);
       renderer.clear();
       renderer.render(scene,camera);
       // Keep the depth buffer so the right limb hides the far letters.

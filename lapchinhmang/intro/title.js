@@ -71,43 +71,61 @@ window.makeOrbitTitle = (T, scene) => {
     cursor += width+56;
   }
   const total = cursor-56;
-  const draw = (time,width,height,distance,focal,ease,{text,glitch,phase,sweep}) => {
+  const lead = new T.Vector3();
+  const orbitPoint = new T.Vector3();
+  const draw = (time,width,height,distance,focal,ease,{text,glitch,phase,sweep},earth) => {
     // Follow the original close flyby, easing the last part of the pullback
     // into the final beat. The row initially faces away, behind the right limb.
     const tail = Math.max(0,(time-3.92)/3.02);
     const pass = time>=6.94 ? 5.47 : time-1.47*tail*tail;
     const unfold = ease(3.08,5.47,pass);
     const approach = ease(2.65,4.84,pass);
-    // The distant row must fit behind the globe before rounding its right edge.
+    // Wrap the row around the actual globe, including the camera's pitch and roll.
+    // Leave room above the unit sphere for clouds, extrusion and bevels.
+    const radius = 1.13;
+    const arc = ease(2.82,3.53,time);
+    const angle = 2.57-2.29*arc;
+    const latitude = .67-.31*ease(3.18,3.5,time);
+    const ring = radius*Math.cos(latitude);
+    const orbitSize = (.86+1.2*arc)/total;
+    const flyby = ease(3.24,3.56,time);
     const span = Math.min(width*.90,height*1.85)*2.94/focal;
-    const size = (1.08+(span-1.08)*ease(3.08,3.51,time))/total;
-    const front = ease(3.02,3.51,time);
     const turn = .78*unfold+.22*ease(3.08,6.94,time);
-    const bank = 2.82*(1-front)+front*(.36+.76*ease(2.96,3.55,pass))*(1-turn);
-    const near = .32+2.62*ease(3.27,5.47,pass)+(distance+.48)*(1-ease(2.84,3.47,time));
-    const dx = Math.cos(bank)*size;
-    const dz = Math.sin(bank)*size;
-    const rearX = near*width/focal*(.16+.29*ease(2.67,3.08,time));
-    const frontX = (.76-1.77*approach)*(1-unfold)-unfold*size*total/2;
-    const start = rearX*(1-front)+frontX*front;
+    const bank = (.36+.76*ease(2.96,3.55,pass))*(1-turn);
+    const near = .32+2.62*ease(3.27,5.47,pass);
+    // Keep the far end of the straight row in front of Earth along the same view rays.
+    const far = near + Math.sin(bank)*span + span/total*150;
+    const scale = Math.min(1,(distance-1.1)/far);
+    const size = orbitSize*(1-flyby)+span/total*scale*flyby;
+    const start = (.76-1.77*approach)*(1-unfold)-unfold*span/2;
+    lead.set(start,-.02*(1-unfold),-near).multiplyScalar(scale);
+    orbitPoint.set(Math.sin(angle)*ring,Math.sin(latitude)*radius,Math.cos(angle)*ring);
+    lead.lerp(orbitPoint.add(earth),1-flyby);
+    const heading = angle*(1-flyby)+bank*flyby;
     const offset = glitch ? (phase%2 ? -1 : 1) * size * (phase%3 ? 124 : 238) : 0;
     rest.uniforms.slice.value = glitch ? 2 : 0;
     rest.uniforms.sweep.value = uniforms.sweep.value = -1.25 + sweep*2.5;
     letters.forEach(({mesh, ghost, char, x, width:w},i) => {
       // Fly past the nearest bevels, looking down the length of the title.
       // As the dolly retreats, the far letters turn toward the lens.
-      const depth = near + dz*x;
       mesh.visible = time>2.64;
       if (ghost) ghost.visible = glitch;
       if (!mesh.visible) return;
-      mesh.rotation.set(.035-.085*(1-unfold),bank,0,'YXZ');
+      // Unroll the arc at constant letter spacing. Each glyph faces outwards
+      // along the radius and the chord points along the mid-arc tangent.
+      const along = x*size;
+      const half = .5*along*(1-flyby)/ring;
+      const chord = half ? along*Math.sin(half)/half : along;
+      mesh.rotation.set(.035-.085*(1-unfold),heading+2*half,0,'YXZ');
       mesh.scale.setScalar(size);
       const exit = ease(7.43+i*.005,7.84+i*.005,time);
       mesh.position.set(
-        start + dx*x,
-        -.02*(1-unfold)+exit*height*depth*.36/focal,
-        distance-depth
-      );
+        Math.cos(heading+half)*chord,0,-Math.sin(heading+half)*chord
+      ).add(lead);
+      mesh.position.y -= exit*height*mesh.position.z*.36/focal;
+      if (flyby<1) {
+        mesh.position.sub(earth).clampLength(radius,Infinity).add(earth);
+      }
       if (ghost) {
         const displayed = text[char==='T' ? 0 : 1];
         mesh.geometry = ghost.geometry = geometries.get(displayed);
@@ -124,9 +142,6 @@ window.makeOrbitTitle = (T, scene) => {
         }
       }
     });
-    // Bring the far letters into the foreground along the same view rays.
-    const far = near + dz*total + size*150;
-    return 1-ease(3.08,3.5,time)*Math.max(0,1-(distance-1.1)/far);
   };
   // Upload all possible substitutions before the music starts. Compiling
   // shaders alone would still leave vertex uploads on the first glitch frame.
