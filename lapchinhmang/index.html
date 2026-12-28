@@ -354,7 +354,7 @@ kbd {
   white-space: nowrap;
   text-shadow: 0 .04em #5f8881, 0 .1em .18em #021c1c;
 }
-.is-flat .intro-title { animation: intro-reveal 1.64s 3.33s both; }
+.is-flat .intro-title { animation: intro-reveal 4.29s 2.65s both; }
 .intro-change { display: inline-block; width: 1.51em; text-align: center; }
 .is-glitch .intro-change { animation: intro-shift .09s steps(2) infinite; }
 .intro-code {
@@ -394,6 +394,14 @@ kbd {
   cursor: pointer;
 }
 .intro-sound[hidden] { display: none; }
+.intro-sound.needs-gesture:not([hidden]) {
+  display: flex;
+  width: auto;
+  gap: .45rem;
+  font-size: .875rem;
+  text-shadow: 0 1px 4px #020907;
+}
+.intro-sound.needs-gesture::after { content: attr(aria-label); }
 .intro-sound:hover { opacity: 1; }
 .intro-sound:focus-visible { outline-color: var(--intro-ink); }
 .intro-sound[aria-pressed="true"] .off,
@@ -406,7 +414,9 @@ kbd {
   to { opacity: 1; transform: none; }
 }
 @keyframes intro-reveal {
-  from { opacity: 0; transform: perspective(800px) translateX(40%) rotateY(70deg); }
+  from { opacity: 0; transform: perspective(120vw) translateX(35vw) rotateY(150deg) scale(.28); }
+  15% { opacity: 1; transform: perspective(120vw) translateX(39vw) rotateY(100deg) scale(.62); }
+  29% { transform: perspective(120vw) translateX(10vw) rotateY(48deg) scale(1.08); }
   to { opacity: 1; transform: none; }
 }
 @keyframes intro-shift {
@@ -716,7 +726,7 @@ body.intro-open { overflow: hidden; }
       {duration,easing,fill:'forwards'}).finished.then(finishIntro,finishIntro);
   }
 
-  function playIntro(withSound = false) {
+  function playIntro() {
     if (intro) return;
     const root = document.createElement('div');
     root.id = 'intro';
@@ -767,7 +777,7 @@ body.intro-open { overflow: hidden; }
       return;
     }
     intro.timeout = setTimeout(finishIntro, 26000);
-    window.playOrbit(root, controller.signal, () => dismissIntro(true), withSound)
+    window.playOrbit(root, controller.signal, () => dismissIntro(true))
       .catch(() => { if (!controller.signal.aborted) finishIntro(); });
   }
 
@@ -1106,7 +1116,7 @@ body.intro-open { overflow: hidden; }
       skipIntro = false;
       save();
       render();
-      playIntro(true);
+      playIntro();
     }
   });
 

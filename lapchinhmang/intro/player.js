@@ -2,13 +2,13 @@
   // Quarter beats from the two-sixteenth pickup. Map score positions onto
   // the camera's existing keyframes so lighting, routes and type stay together.
   const BPM = 84;
+  const LAND_BEAT = 24.5; // Final fff, 17.5 seconds into the recording.
+  const EXIT_BEAT = LAND_BEAT + BPM/60; // Hold the pose for one second.
   const cues = [
     [0,0], [.5,.38], [2,1.31],          // sunrise
     [4.5,2.16], [6.5,2.65], [7,2.84],  // Hanoi, then the two bass attacks
-    [8.5,3.25], [12.5,3.92],           // fly along the lettering
-    [16.5,4.85], [19.5,5.47], [20.5,5.91], // metallic sweep
-    [22,6.03], [24.5,6.94],            // scramble, then the fff landing
-    [25.75,7.43], [26.75,8.15],        // curtain over the reverb tail
+    [8.5,3.25], [12.5,3.92],           // back of the title, then the flyby
+    [LAND_BEAT,6.94], [EXIT_BEAT,7.43], [EXIT_BEAT+1,8.15],
   ];
   function sceneTime(beat) {
     for (let i=1; i<cues.length; i++) {
@@ -26,13 +26,18 @@
     const pool = [...'DBKEFVSXZYUOQGNPL'];
     const picks = Array.from({length:count}, () =>
       pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-    return t => t<start ? from : t>=end ? to :
-      picks[Math.floor((t-start)/(end-start)*count)];
+    return beat => beat<start ? from : beat>=end ? to :
+      picks[Math.floor((beat-start)/(end-start)*count)];
   }
-  function makeScramble() {
-    const left = scrambleTrack(6.03,6.82,'T','C',9);
-    const right = scrambleTrack(6.09,6.94,'R','H',11);
-    return t => ({text:left(t)+right(t),glitch:t>=6.03 && t<6.94});
+  function makeTitleTrack() {
+    const left = scrambleTrack(22,LAND_BEAT-.125,'T','C',9);
+    const right = scrambleTrack(22.125,LAND_BEAT,'R','H',11);
+    return beat => ({
+      text:left(beat)+right(beat),
+      glitch:beat>=22 && beat<LAND_BEAT,
+      phase:Math.floor((beat-22)*10),
+      sweep:Math.max(0,Math.min(1,(beat-LAND_BEAT)/(EXIT_BEAT-LAND_BEAT))),
+    });
   }
 
   let library;
@@ -56,10 +61,10 @@
     return library.then(()=>Promise.all(['daymap','nightmap','clouds'].map(loadImage)));
   }
 
-  window.playOrbit = async function(root, signal, onExit, withSound) {
+  window.playOrbit = async function(root, signal, onExit) {
     const canvas = root.querySelector('canvas');
     const change = root.querySelector('.intro-change');
-    const scramble = makeScramble();
+    const titleAt = makeTitleTrack();
     const sound = root.querySelector('.intro-sound');
     const track = new Audio('intro/ident.mp3?v=84');
     track.preload = 'auto';
@@ -87,12 +92,18 @@
       sound.setAttribute('aria-label','Bật âm thanh');
     }
     function unmute() {
+      sound.classList.remove('needs-gesture');
       advancedAt = performance.now();
       active = true;
       sound.setAttribute('aria-pressed','true');
       sound.setAttribute('aria-label','Tắt âm thanh');
       track.currentTime = position;
-      track.play().catch(mute);
+      track.play().catch(error=>{
+        if (signal.aborted || !active || error.name==='AbortError') return;
+        mute();
+        // Some browsers require a click before audible playback is allowed.
+        if (error.name==='NotAllowedError') sound.classList.add('needs-gesture');
+      });
     }
     sound.addEventListener('click',()=>active ? mute() : unmute(),{signal});
     track.addEventListener('error',()=>{
@@ -126,14 +137,14 @@
         return texture;
       });
       scene = window.createOrbitScene(canvas,textures);
-      scene.draw(0,scramble(0));
+      scene.draw(0,titleAt(0));
     } catch {
       fallback = true;
     }
     if (signal.aborted || root.inert) return;
     start = performance.now();
     root.classList.add('is-playing');
-    if (withSound && !sound.hidden) unmute();
+    if (!sound.hidden) unmute();
     let animations;
     function bindAnimations() {
       animations = root.querySelector('.intro-stage').getAnimations({subtree:true});
@@ -143,7 +154,7 @@
     function draw() {
       const beat = elapsed()*BPM/60;
       const t = sceneTime(beat);
-      const state = scramble(t);
+      const state = titleAt(beat);
       if (signal.aborted) return;
       if (!fallback) {
         try { scene.draw(t,state); }
@@ -158,7 +169,7 @@
         root.classList.toggle('is-glitch',state.glitch);
       }
       for (const animation of animations) animation.currentTime = t*1000;
-      if (beat >= 25.75 && !root.inert) onExit();
+      if (beat >= EXIT_BEAT && !root.inert) onExit();
       if (t<7.8) frame=requestAnimationFrame(draw);
     }
     frame=requestAnimationFrame(draw);

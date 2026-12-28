@@ -35,6 +35,15 @@ window.createOrbitScene = function (canvas, textures) {
     camera.aspect = width/height;
   }
   resize();
+  // Prime the title, line and point programs and buffers behind the still.
+  // The first full frame clears this one-pixel pass before it is displayed.
+  renderer.setScissor(0,0,1,1);
+  renderer.setScissorTest(true);
+  title.prepare(renderer,camera);
+  camera.position.z = 4;
+  network(5,height,0);
+  renderer.render(scene,camera);
+  renderer.setScissorTest(false);
   window.addEventListener('resize',resize);
   return {
     draw(t,state) {
@@ -72,17 +81,15 @@ window.createOrbitScene = function (canvas, textures) {
       uniforms.dim.value = dim;
       globe(t);
       network(t,focal,dim);
-      rig.position.copy(camera.position).addScaledVector(camera.getWorldDirection(tangent),distance);
       rig.quaternion.copy(camera.quaternion);
       rig.rotateZ(-.25*(1-ease(3.05,5.16,t)));
-      title(t,width,height,distance,focal,ease,state);
+      const scale = title(t,width,height,distance,focal,ease,state);
+      rig.scale.setScalar(scale);
+      rig.position.copy(camera.position).addScaledVector(camera.getWorldDirection(tangent),distance*scale);
       renderer.clear();
       renderer.render(scene,camera);
-      // A second depth pass keeps the approaching letters clear of the atmosphere.
-      if (t>2.64) {
-        renderer.clearDepth();
-        renderer.render(lettering,camera);
-      }
+      // Keep the depth buffer so the right limb hides the far letters.
+      if (t>2.64) renderer.render(lettering,camera);
     },
     dispose() {
       window.removeEventListener('resize',resize);
