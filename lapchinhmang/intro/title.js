@@ -58,88 +58,61 @@ window.makeOrbitTitle = (T, scene) => {
   sliced.uniforms.tint.value = .84;
   const rest = material.clone();
   const letters = [];
+  // One rigid body: only this group moves, so spacing and posture never change.
+  const row = new T.Group();
+  scene.add(row);
   let cursor = 0;
   for (const char of 'LẬP TRÌNH MẠNG') {
     if (char === ' ') { cursor += 370; continue; }
     const width = window.orbitGlyphs[char][0];
     const changes = char === 'T' || char === 'R';
     const mesh = new T.Mesh(glyph(char), changes ? rest : material);
-    scene.add(mesh);
+    row.add(mesh);
     const ghost = changes ? new T.Mesh(mesh.geometry,sliced) : null;
-    if (ghost) scene.add(ghost);
+    if (ghost) row.add(ghost);
     letters.push({mesh, ghost, char, x:cursor+width/2, width});
     cursor += width+56;
   }
   const total = cursor-56;
-  const lead = new T.Vector3();
-  const orbitPoint = new T.Vector3();
+  for (const letter of letters) letter.x -= total/2;
+  const viewAxis = new T.Vector3(0,0,1);
+  const LAND = 6.94;
+  const REST = 2.94; // Distance from the lens once the title has landed.
   const draw = (time,width,height,distance,focal,ease,{text,glitch,phase,sweep},earth) => {
-    // Follow the original close flyby, easing the last part of the pullback
-    // into the final beat. The row initially faces away, behind the right limb.
-    const tail = Math.max(0,(time-3.92)/3.02);
-    const pass = time>=6.94 ? 5.47 : time-1.47*tail*tail;
-    const unfold = ease(3.08,5.47,pass);
-    const approach = ease(2.65,4.84,pass);
-    // Wrap the row around the actual globe, including the camera's pitch and roll.
-    // Leave room above the unit sphere for clouds, extrusion and bevels.
-    const radius = 1.13;
-    const arc = ease(2.82,3.53,time);
-    const angle = 2.57-2.29*arc;
-    const latitude = .67-.31*ease(3.18,3.5,time);
-    const ring = radius*Math.cos(latitude);
-    const orbitSize = (.86+1.2*arc)/total;
-    const flyby = ease(3.24,3.56,time);
-    const span = Math.min(width*.90,height*1.85)*2.94/focal;
-    const turn = .78*unfold+.22*ease(3.08,6.94,time);
-    const bank = (.36+.76*ease(2.96,3.55,pass))*(1-turn);
-    const near = .32+2.62*ease(3.27,5.47,pass);
-    // Keep the far end of the straight row in front of Earth along the same view rays.
-    const far = near + Math.sin(bank)*span + span/total*150;
-    const scale = Math.min(1,(distance-1.1)/far);
-    const size = orbitSize*(1-flyby)+span/total*scale*flyby;
-    const start = (.76-1.77*approach)*(1-unfold)-unfold*span/2;
-    lead.set(start,-.02*(1-unfold),-near).multiplyScalar(scale);
-    orbitPoint.set(Math.sin(angle)*ring,Math.sin(latitude)*radius,Math.cos(angle)*ring);
-    lead.lerp(orbitPoint.add(earth),1-flyby);
-    const heading = angle*(1-flyby)+bank*flyby;
-    const offset = glitch ? (phase%2 ? -1 : 1) * size * (phase%3 ? 124 : 238) : 0;
+    row.visible = time>2.6; // Still wholly behind Earth here.
+    if (!row.visible) return;
+    // Swing the straight row about Earth's vertical axis, from behind the right
+    // limb, past the lens and round to the front. The orbit starts tilted, so
+    // the row enters diagonally at the upper right. Tilt depends only on angle:
+    // the same turn that brings the row to the front also levels it.
+    const left = 1-Math.min(1,(time-2.84)/(LAND-2.84));
+    const angle = 3.05*left**4;
+    const tilt = .5*angle*angle/(angle*angle+.5);
+    const orbit = 1.177;
+    const size = Math.min(width*.90,height*1.85)*REST/focal/total;
+    row.position.set(Math.sin(angle)*orbit,0,Math.cos(angle)*orbit).applyAxisAngle(viewAxis,tilt).add(earth);
+    row.rotation.set(0,angle,tilt,'ZYX');
+    row.scale.setScalar(size);
+    const offset = glitch ? (phase%2 ? -1 : 1) * (phase%3 ? 124 : 238) : 0;
     rest.uniforms.slice.value = glitch ? 2 : 0;
     rest.uniforms.sweep.value = uniforms.sweep.value = -1.25 + sweep*2.5;
     letters.forEach(({mesh, ghost, char, x, width:w},i) => {
-      // Fly past the nearest bevels, looking down the length of the title.
-      // As the dolly retreats, the far letters turn toward the lens.
-      mesh.visible = time>2.64;
-      if (ghost) ghost.visible = glitch;
-      if (!mesh.visible) return;
-      // Unroll the arc at constant letter spacing. Each glyph faces outwards
-      // along the radius and the chord points along the mid-arc tangent.
-      const along = x*size;
-      const half = .5*along*(1-flyby)/ring;
-      const chord = half ? along*Math.sin(half)/half : along;
-      mesh.rotation.set(.035-.085*(1-unfold),heading+2*half,0,'YXZ');
-      mesh.scale.setScalar(size);
       const exit = ease(7.43+i*.005,7.84+i*.005,time);
-      mesh.position.set(
-        Math.cos(heading+half)*chord,0,-Math.sin(heading+half)*chord
-      ).add(lead);
-      mesh.position.y -= exit*height*mesh.position.z*.36/focal;
-      if (flyby<1) {
-        mesh.position.sub(earth).clampLength(radius,Infinity).add(earth);
-      }
-      if (ghost) {
-        const displayed = text[char==='T' ? 0 : 1];
-        mesh.geometry = ghost.geometry = geometries.get(displayed);
-        mesh.scale.x *= w / window.orbitGlyphs[displayed][0];
-        const shift = char==='T' ? offset : -offset;
-        mesh.position.x += shift*.24;
-        mesh.position.y += shift*.44;
-        mesh.rotation.y += shift/size*.0014;
-        if (glitch) {
-          ghost.position.copy(mesh.position);
-          ghost.position.x -= shift*1.15;
-          ghost.rotation.copy(mesh.rotation);
-          ghost.scale.copy(mesh.scale);
-        }
+      mesh.position.set(x,exit*height*REST*.36/focal/size,0);
+      if (!ghost) return;
+      const displayed = text[char==='T' ? 0 : 1];
+      mesh.geometry = ghost.geometry = geometries.get(displayed);
+      mesh.scale.x = w / window.orbitGlyphs[displayed][0];
+      const shift = char==='T' ? offset : -offset;
+      mesh.position.x += shift*.24;
+      mesh.position.y += shift*.44;
+      mesh.rotation.y = shift*.0014;
+      ghost.visible = glitch;
+      if (glitch) {
+        ghost.position.copy(mesh.position);
+        ghost.position.x -= shift*1.15;
+        ghost.rotation.copy(mesh.rotation);
+        ghost.scale.copy(mesh.scale);
       }
     });
   };

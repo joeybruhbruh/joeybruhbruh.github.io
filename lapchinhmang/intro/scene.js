@@ -83,14 +83,13 @@ window.createOrbitScene = function (canvas, textures) {
       globe(t);
       network(t,focal,dim);
       rig.quaternion.copy(camera.quaternion);
-      rig.rotateZ(-.25*(1-ease(3.05,5.16,t)));
       rig.position.copy(camera.position);
       rig.worldToLocal(earthInRig.copy(origin));
       title(t,width,height,distance,focal,ease,state,earthInRig);
       renderer.clear();
       renderer.render(scene,camera);
       // Keep the depth buffer so the right limb hides the far letters.
-      if (t>2.64) renderer.render(lettering,camera);
+      if (t>2.6) renderer.render(lettering,camera);
     },
     dispose() {
       window.removeEventListener('resize',resize);

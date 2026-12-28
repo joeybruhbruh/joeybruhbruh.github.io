@@ -3,6 +3,7 @@
   // the camera's existing keyframes so lighting, routes and type stay together.
   const BPM = 84;
   const LAND_BEAT = 24.5; // Final fff, 17.5 seconds into the recording.
+  const GLITCH_BEAT = 18.5; // Row is level and legible; scramble until the landing.
   const EXIT_BEAT = LAND_BEAT + BPM/60; // Hold the pose for one second.
   const cues = [
     [0,0], [.5,.38], [2,1.31],          // sunrise
@@ -20,22 +21,24 @@
     return cues.at(-1)[1];
   }
 
-  // Draw without replacement once per play. Absolute times keep the scramble
+  // Draw without replacement, refilling once the pool runs out. Absolute times keep the scramble
   // independent of the display refresh rate, including on slower phones.
   function scrambleTrack(start, end, from, to, count) {
-    const pool = [...'DBKEFVSXZYUOQGNPL'];
-    const picks = Array.from({length:count}, () =>
-      pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    let pool = [], last;
+    const picks = Array.from({length:count}, () => {
+      if (!pool.length) pool = [...'DBKEFVSXZYUOQGNPL'].filter(char=>char!==last);
+      return last = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    });
     return beat => beat<start ? from : beat>=end ? to :
       picks[Math.floor((beat-start)/(end-start)*count)];
   }
   function makeTitleTrack() {
-    const left = scrambleTrack(22,LAND_BEAT-.125,'T','C',9);
-    const right = scrambleTrack(22.125,LAND_BEAT,'R','H',11);
+    const left = scrambleTrack(GLITCH_BEAT,LAND_BEAT-.125,'T','C',22);
+    const right = scrambleTrack(GLITCH_BEAT+.125,LAND_BEAT,'R','H',27);
     return beat => ({
       text:left(beat)+right(beat),
-      glitch:beat>=22 && beat<LAND_BEAT,
-      phase:Math.floor((beat-22)*10),
+      glitch:beat>=GLITCH_BEAT && beat<LAND_BEAT,
+      phase:Math.floor((beat-GLITCH_BEAT)*10),
       sweep:Math.max(0,Math.min(1,(beat-LAND_BEAT)/(EXIT_BEAT-LAND_BEAT))),
     });
   }
@@ -92,18 +95,35 @@
       sound.setAttribute('aria-label','Bật âm thanh');
     }
     function unmute() {
-      sound.classList.remove('needs-gesture');
       advancedAt = performance.now();
       active = true;
       sound.setAttribute('aria-pressed','true');
       sound.setAttribute('aria-label','Tắt âm thanh');
-      track.currentTime = position;
+      if (Math.abs(track.currentTime-position)>.05) track.currentTime = position;
       track.play().catch(error=>{
         if (signal.aborted || !active || error.name==='AbortError') return;
         mute();
-        // Some browsers require a click before audible playback is allowed.
-        if (error.name==='NotAllowedError') sound.classList.add('needs-gesture');
       });
+    }
+    // Browsers may refuse audible playback before the first click or key press.
+    // Hold the opening still until then, so the score plays from its first note.
+    async function allowSound() {
+      const blocked = await Promise.race([
+        track.play().then(()=>false,error=>error.name==='NotAllowedError'),
+        new Promise(resolve=>setTimeout(resolve,1500,false)),
+      ]);
+      if (!blocked || signal.aborted || root.inert) return;
+      root.classList.add('is-waiting');
+      root.dispatchEvent(new Event('intro-wait'));
+      await new Promise(resolve=>{
+        root.addEventListener('intro-start',()=>{
+          // Safari needs play() inside the gesture itself.
+          track.play().catch(()=>{});
+          resolve();
+        },{once:true,signal});
+        signal.addEventListener('abort',resolve,{once:true});
+      });
+      root.classList.remove('is-waiting');
     }
     sound.addEventListener('click',()=>active ? mute() : unmute(),{signal});
     track.addEventListener('error',()=>{
@@ -142,7 +162,10 @@
       fallback = true;
     }
     if (signal.aborted || root.inert) return;
-    start = performance.now();
+    if (!sound.hidden) await allowSound();
+    if (signal.aborted || root.inert) return;
+    position = track.currentTime;
+    start = performance.now()-position*1000;
     root.classList.add('is-playing');
     if (!sound.hidden) unmute();
     let animations;

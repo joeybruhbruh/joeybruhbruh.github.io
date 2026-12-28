@@ -394,14 +394,20 @@ kbd {
   cursor: pointer;
 }
 .intro-sound[hidden] { display: none; }
-.intro-sound.needs-gesture:not([hidden]) {
-  display: flex;
-  width: auto;
-  gap: .45rem;
-  font-size: .875rem;
-  text-shadow: 0 1px 4px #020907;
+.intro-start {
+  position: relative;
+  display: none;
+  padding: .8rem 1.5rem;
+  border: 1px solid rgba(242, 243, 239, .55);
+  border-radius: 999px;
+  background: rgba(2, 9, 7, .62);
+  color: var(--intro-ink);
+  font: 600 1rem/1.2 var(--font);
+  cursor: pointer;
 }
-.intro-sound.needs-gesture::after { content: attr(aria-label); }
+.is-waiting .intro-start { display: block; }
+.intro-start:hover { border-color: var(--intro-ink); }
+.intro-start:focus-visible { outline: 2px solid var(--intro-ink); outline-offset: 3px; }
 .intro-sound:hover { opacity: 1; }
 .intro-sound:focus-visible { outline-color: var(--intro-ink); }
 .intro-sound[aria-pressed="true"] .off,
@@ -726,6 +732,13 @@ body.intro-open { overflow: hidden; }
       {duration,easing,fill:'forwards'}).finished.then(finishIntro,finishIntro);
   }
 
+  // Đang chờ cú bấm đầu tiên để được phát tiếng thì bắt đầu, không bỏ qua.
+  function startIntro() {
+    if (!intro || intro.leaving || !intro.root.classList.contains('is-waiting')) return false;
+    intro.root.dispatchEvent(new Event('intro-start'));
+    return true;
+  }
+
   function playIntro() {
     if (intro) return;
     const root = document.createElement('div');
@@ -743,6 +756,7 @@ body.intro-open { overflow: hidden; }
         </div>
         <span class="intro-code">INT1433</span>
       </div>
+      <button class="intro-start" type="button">Bấm để bắt đầu</button>
       <button class="intro-sound" type="button" aria-label="Bật âm thanh" aria-pressed="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <path d="M3 9h4l5-4v14l-5-4H3z"/>
@@ -768,8 +782,12 @@ body.intro-open { overflow: hidden; }
       if (skipIntro) dismissIntro();
     });
     root.addEventListener('click', (event) => {
-      if (!event.target.closest('.intro-skip, .intro-sound')) dismissIntro();
+      if (event.target.closest('.intro-skip, .intro-sound')) return;
+      if (!startIntro()) dismissIntro();
     });
+    // The time limit covers playback, not the wait for the first click.
+    root.addEventListener('intro-wait', () => clearTimeout(intro?.timeout));
+    root.addEventListener('intro-start', () => { intro.timeout = setTimeout(finishIntro, 26000); });
     root.focus({ preventScroll: true });
     if (prefersReducedMotion() || !window.playOrbit) {
       root.classList.add('is-static');
@@ -804,7 +822,7 @@ body.intro-open { overflow: hidden; }
       || /^(?:Digit|Numpad)[1-4]$/.test(event.code);
     if (!isSkipKey) return;
     event.preventDefault();
-    dismissIntro();
+    if (event.key === 'Escape' || !startIntro()) dismissIntro();
   }
 
   function renderPicker() {
