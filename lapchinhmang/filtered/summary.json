@@ -3,41 +3,41 @@
   "bankVersion": "2026-12-29.1035",
   "totalQuestions": 1035,
   "criteria": {
-    "length": "len(option.text.strip()) = characters incl. spaces; ties at max length count as 'not the longest' (correct option is not the unique longest).",
-    "1_single_not_longest": "ALL questions with exactly 1 correct option whose correct option is not the unique longest (core + out-of-bound). 431 = 256 core + 175 gist.",
+    "length": "Rendered width in px of option.text.strip() using the app's option font (Segoe UI regular 17px, matching .option font-size 1.0625rem on Windows); uppercase and wide glyphs count more than lowercase/narrow glyphs. Ties at max width count as 'not the longest' (correct option is not the unique longest).",
+    "1_single_not_longest": "ALL questions with exactly 1 correct option whose correct option is not the unique longest by rendered width (core + out-of-bound), re-filtered with rendered width. 399 = 237 core + 162 gist.",
     "2_two_answers": "Core chapters 1-9 with exactly 2 correct options.",
-    "3_out_of_bound": "Out-of-bound (chapters 10-15 / gist) EXCLUDING type-1 questions. 305 = 66 two-answer + 43 three-answer + 196 one-answer whose correct option is the unique longest."
+    "3_out_of_bound": "Out-of-bound (chapters 10-15 / gist) EXCLUDING bucket 1 questions. 318 = 66 two-answer + 43 three-answer + 209 one-answer (196 original + 13 reclassified from bucket 1 by rendered width)."
   },
   "buckets": {
     "1_single_not_longest": {
-      "count": 431,
-      "core": 256,
-      "outOfBound": 175,
-      "strictlyShorterThanMax": 379,
-      "tiedForLongest": 52,
+      "count": 399,
+      "core": 237,
+      "outOfBound": 162,
+      "strictlyShorterThanMax": 376,
+      "tiedForLongest": 23,
       "byChapter": {
-        "1": 28,
-        "3": 25,
-        "4": 42,
+        "1": 27,
+        "3": 23,
+        "4": 39,
         "5": 17,
-        "6": 21,
-        "7": 47,
-        "8": 40,
-        "9": 36,
-        "10": 28,
-        "12": 88,
-        "13": 26,
+        "6": 20,
+        "7": 45,
+        "8": 36,
+        "9": 30,
+        "10": 23,
+        "12": 83,
+        "13": 24,
         "14": 1,
-        "15": 32
+        "15": 31
       },
       "byDifficulty": {
-        "Easy": 158,
-        "Hard": 80,
-        "Medium": 193
+        "Easy": 148,
+        "Hard": 75,
+        "Medium": 176
       },
       "byStatus": {
         "inferred": 7,
-        "verified": 424
+        "verified": 392
       }
     },
     "2_two_answers": {
@@ -63,34 +63,34 @@
       }
     },
     "3_out_of_bound": {
-      "count": 305,
+      "count": 318,
       "byChapter": {
-        "10": 41,
+        "10": 46,
         "11": 1,
-        "12": 160,
-        "13": 18,
+        "12": 165,
+        "13": 20,
         "14": 1,
-        "15": 84
+        "15": 85
       },
       "byDifficulty": {
-        "Easy": 60,
-        "Hard": 88,
-        "Medium": 157
+        "Easy": 64,
+        "Hard": 92,
+        "Medium": 162
       },
       "byStatus": {
         "inferred": 17,
-        "verified": 288
+        "verified": 301
       },
       "byAnswerCount": {
-        "1": 196,
+        "1": 209,
         "2": 66,
         "3": 43
       }
     }
   },
   "notInAnyBucket": {
-    "core_singleAnswer_correctIsUniqueLongest": 178,
+    "core_singleAnswer_correctIsUniqueLongest": 197,
     "core_threeAnswerQuestions": 66
   },
-  "indexHtml": "window.QUESTIONS now has 791: single 431, multi 55, excluded 305."
+  "indexHtml": "window.QUESTIONS now has 772: single 399, multi 55, excluded 318."
 }

@@ -14495,5 +14495,616 @@
       "CQ head"
     ],
     "confusionNote": "Xử lý nội dung CQE không tự động đánh dấu entry đó đã được tiêu thụ."
+  },
+  {
+    "id": "6a4fedac-95a2-47ca-93db-6443476b362f",
+    "questionType": "singleChoice",
+    "difficulty": "Medium",
+    "chapter": 10,
+    "topic": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T05",
+    "gistTopicTitle": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "gistGroup": "Group I",
+    "gistGroupTitle": "Group I: Advanced Socket Programming",
+    "prompt": "Gửi 1 triệu message 32 byte qua UDS, mỗi message một lời gọi write(); profiling cho thấy CPU chủ yếu tiêu vào syscall. Tối ưu đúng là gì?",
+    "options": [
+      {
+        "id": "5932c542-710d-4ca6-a289-e5b2edf9110e",
+        "label": "A",
+        "text": "Chuyển sang TCP loopback để kernel tự gộp gói"
+      },
+      {
+        "id": "fa583583-52b1-41cb-8c93-6bd797542125",
+        "label": "B",
+        "text": "Gom nhiều message vào một lần ghi bằng writev"
+      },
+      {
+        "id": "10ff91e8-f50d-4565-a682-2c68e55e26f0",
+        "label": "C",
+        "text": "Tăng độ ưu tiên của tiến chình bằng lệnh nice"
+      },
+      {
+        "id": "170a7bc9-e1d4-4d73-9260-d89bf452c55f",
+        "label": "D",
+        "text": "Gọi fsync() sau mỗi write() để giải phóng buffer"
+      }
+    ],
+    "correctOptionIds": [
+      "fa583583-52b1-41cb-8c93-6bd797542125"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Gom nhiều message vào một lần ghi hoặc dùng I/O vectored giảm số syscall và chi phí chuyển đổi giữa user space với kernel space.",
+    "keywords": [
+      "UDS",
+      "syscall",
+      "writev"
+    ],
+    "confusionNote": "TCP loopback vẫn có chi phí syscall và không tự biến các lần write thành một message."
+  },
+  {
+    "id": "e95b4040-2321-482a-9a0e-c7c8681172b1",
+    "questionType": "singleChoice",
+    "difficulty": "Hard",
+    "chapter": 10,
+    "topic": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T05",
+    "gistTopicTitle": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "gistGroup": "Group I",
+    "gistGroupTitle": "Group I: Advanced Socket Programming",
+    "prompt": "Tiến chình A crash khi đang giữ mutex PTHREAD_PROCESS_SHARED trong shared memory; tiến chình B chờ khóa mãi mãi. Giải pháp đúng là gì?",
+    "options": [
+      {
+        "id": "7de4e6f6-4dfc-4988-a4b8-1d05c3d6fe24",
+        "label": "A",
+        "text": "B gọi pthread_mutex_destroy() rồi tiếp tục dùng dữ liệu"
+      },
+      {
+        "id": "050ae283-b11b-4a69-b7ce-6b16ce5890d7",
+        "label": "B",
+        "text": "Đặt timeout cho mmap() để tự giải phóng vùng nhớ"
+      },
+      {
+        "id": "7f2b7441-7e3b-4797-a059-42336a7fa8f1",
+        "label": "C",
+        "text": "Dùng robust mutex để B nhận EOWNERDEAD rồi khôi phục"
+      },
+      {
+        "id": "61faa6d4-e7e8-43fa-83ed-9e273a901055",
+        "label": "D",
+        "text": "Khai báo mutex là volatile để B đọc được trạng thái mới"
+      }
+    ],
+    "correctOptionIds": [
+      "7f2b7441-7e3b-4797-a059-42336a7fa8f1"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Robust mutex cho phép tiến chình chờ phát hiện chủ sở hữu đã chết qua EOWNERDEAD. Tiến chình cần khôi phục trạng thái được bảo vệ rồi gọi pthread_mutex_consistent() trước khi tiếp tục sử dụng khóa.",
+    "keywords": [
+      "robust mutex",
+      "EOWNERDEAD",
+      "pthread_mutex_consistent"
+    ],
+    "confusionNote": "volatile không thay thế cơ chế khóa hay xử lý owner chết."
+  },
+  {
+    "id": "62550997-72b0-4025-850c-3e0b400b5ea0",
+    "questionType": "singleChoice",
+    "difficulty": "Hard",
+    "chapter": 10,
+    "topic": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T05",
+    "gistTopicTitle": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "gistGroup": "Group I",
+    "gistGroupTitle": "Group I: Advanced Socket Programming",
+    "prompt": "Tiến chình capture gửi frame video 8 MB với 60 fps sang tiến chình encoder trên cùng host, yêu cầu latency thấp và ít tốn CPU. Thiết kế nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "09e12794-43ea-4a39-ab16-6d5a72fd2adc",
+        "label": "A",
+        "text": "Ghi frame ra file tạm trên đĩa rồi gửi tên file qua pipe"
+      },
+      {
+        "id": "32cdbd67-2a71-4428-a69a-7cd2896b4fcc",
+        "label": "B",
+        "text": "Gửi frame qua POSIX message queue với priority cao"
+      },
+      {
+        "id": "567398dc-b065-4dd8-8085-03fd54bb1e1c",
+        "label": "C",
+        "text": "Gửi từng frame qua TCP loopback với TCP_NODELAY"
+      },
+      {
+        "id": "4f9260c4-b5aa-4328-91d7-af569f40b858",
+        "label": "D",
+        "text": "Ring buffer trên shared memory, thông báo qua eventfd"
+      }
+    ],
+    "correctOptionIds": [
+      "4f9260c4-b5aa-4328-91d7-af569f40b858"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Đặt frame trong ring buffer shared memory tránh sao chép khối dữ liệu lớn qua socket; eventfd hoặc semaphore chỉ dùng để báo có frame mới. Thiết kế này phù hợp với yêu cầu latency thấp và giảm tải CPU trên cùng host.",
+    "keywords": [
+      "shared memory",
+      "ring buffer",
+      "eventfd"
+    ],
+    "confusionNote": "Cần đồng bộ trạng thái buffer để encoder không đọc frame chưa hoàn tất."
+  },
+  {
+    "id": "24e53912-cf1f-4d60-b143-c361f8a657a3",
+    "questionType": "singleChoice",
+    "difficulty": "Easy",
+    "chapter": 12,
+    "topic": "T23: Connection Pooling và Resource Management",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T23",
+    "gistTopicTitle": "T23: Connection Pooling và Resource Management",
+    "gistGroup": "Group III",
+    "gistGroupTitle": "Group III: I/O Optimization & Performance",
+    "prompt": "Connection leak trong ứng dụng dùng pool là gì?",
+    "options": [
+      {
+        "id": "7c3e9e93-64b3-4f4b-9351-7dd4f65eb6c1",
+        "label": "A",
+        "text": "Dữ liệu nhạy cảm bị lộ qua kết nối không mã hóa"
+      },
+      {
+        "id": "27ca9fba-72c0-4559-b77c-490255e0137a",
+        "label": "B",
+        "text": "Pool tạo dư kết nối vượt maximumPoolSize"
+      },
+      {
+        "id": "8d63fa6b-f972-406e-bea7-8681349bd15b",
+        "label": "C",
+        "text": "Kết nối bị firewall cắt khi idle quá lâu"
+      },
+      {
+        "id": "a88c4671-4821-4d23-b83e-e516db9eae29",
+        "label": "D",
+        "text": "Ứng dụng mượn kết nối nhưng không trả lại pool"
+      }
+    ],
+    "correctOptionIds": [
+      "a88c4671-4821-4d23-b83e-e516db9eae29"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Connection leak xảy ra khi ứng dụng mượn kết nối nhưng không gọi close() để trả lại, nên pool vẫn coi kết nối đó đang được dùng. Lặp lại nhiều lần, pool cạn kết nối rảnh và các request sau phải chờ rồi timeout.",
+    "keywords": [
+      "connection leak",
+      "connection pool",
+      "trả kết nối"
+    ],
+    "confusionNote": "Leak là không trả kết nối về pool, không phải dữ liệu nhạy cảm bị lộ."
+  },
+  {
+    "id": "30d816f0-01d2-4029-aa16-839706b67c32",
+    "questionType": "singleChoice",
+    "difficulty": "Easy",
+    "chapter": 13,
+    "topic": "T25: Distributed Hash Tables (DHT) Implementation",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T25",
+    "gistTopicTitle": "T25: Distributed Hash Tables (DHT) Implementation",
+    "gistGroup": "Group IV",
+    "gistGroupTitle": "Group IV: Security & Transport Protocols",
+    "prompt": "Content addressing trong lưu trữ phi tập trung có nghĩa là gì?",
+    "options": [
+      {
+        "id": "bde467cf-7890-4ecf-8213-830cf77c1e54",
+        "label": "A",
+        "text": "Dữ liệu được định danh theo địa chỉ IP của node lưu trữ"
+      },
+      {
+        "id": "a8b11b48-171d-436c-a5d2-05106e2144fc",
+        "label": "B",
+        "text": "Dữ liệu được định danh theo tên file do người dùng đặt"
+      },
+      {
+        "id": "b2d150d2-37d5-4b02-a921-9e3bedb00384",
+        "label": "C",
+        "text": "Dữ liệu được định danh bằng hash của chính nội dung đó"
+      },
+      {
+        "id": "59a40683-9aae-4efc-9d56-eecd2ccaff10",
+        "label": "D",
+        "text": "Dữ liệu được định danh theo thời điểm tải lên mạng"
+      }
+    ],
+    "correctOptionIds": [
+      "b2d150d2-37d5-4b02-a921-9e3bedb00384"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Content addressing dùng hash của nội dung làm định danh, nên bên nhận chỉ cần tính lại hash và so sánh là biết dữ liệu có bị thay đổi hay không. Định danh này không phụ thuộc IP của node lưu trữ, tên file hay thời điểm tải lên.",
+    "keywords": [
+      "content addressing",
+      "hash",
+      "toàn vẹn dữ liệu"
+    ],
+    "confusionNote": "Hash nội dung khác với định danh bằng tên file hoặc địa chỉ node."
+  },
+  {
+    "id": "6fda9193-288b-4331-b62e-8fae9bf633e7",
+    "questionType": "singleChoice",
+    "difficulty": "Medium",
+    "chapter": 12,
+    "topic": "T23: Connection Pooling và Resource Management",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T23",
+    "gistTopicTitle": "T23: Connection Pooling và Resource Management",
+    "gistGroup": "Group III",
+    "gistGroupTitle": "Group III: I/O Optimization & Performance",
+    "prompt": "Hệ thống chạy 10 instance, mỗi instance pool 50 kết nối; PostgreSQL có max_connections = 200 và bắt đầu báo lỗi too many clients. Cách xử lý đúng là gì?",
+    "options": [
+      {
+        "id": "23de4200-5cb4-4a37-94d9-65d003e09383",
+        "label": "A",
+        "text": "Tăng connectionTimeout để các instance chờ lâu hơn"
+      },
+      {
+        "id": "8070dace-6e79-40c3-b6c6-5d714230842e",
+        "label": "B",
+        "text": "Giảm idleTimeout để kết nối đóng nhanh hơn"
+      },
+      {
+        "id": "05836001-4525-4875-843a-b4be7e0b32ac",
+        "label": "C",
+        "text": "Bật leakDetectionThreshold trên mọi instance"
+      },
+      {
+        "id": "9351ce6c-acb7-4b56-9e9c-3b4c0cf52b96",
+        "label": "D",
+        "text": "Giảm pool để tổng kết nối thấp hơn max_connections"
+      }
+    ],
+    "correctOptionIds": [
+      "9351ce6c-acb7-4b56-9e9c-3b4c0cf52b96"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Mười pool với 50 kết nối mỗi pool có thể mở tổng cộng 500 kết nối, vượt max_connections=200. Cần giới hạn tổng cấu hình có tính phần dự phòng hoặc dùng pooler như PgBouncer để ghép nhiều client vào ít kết nối DB hơn.",
+    "keywords": [
+      "max_connections",
+      "pool sizing",
+      "PgBouncer"
+    ],
+    "confusionNote": "Tăng connectionTimeout không làm giảm số kết nối đang mở."
+  },
+  {
+    "id": "51fffdea-960e-47c2-8637-c9875df0002b",
+    "questionType": "singleChoice",
+    "difficulty": "Hard",
+    "chapter": 13,
+    "topic": "T25: Distributed Hash Tables (DHT) Implementation",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T25",
+    "gistTopicTitle": "T25: Distributed Hash Tables (DHT) Implementation",
+    "gistGroup": "Group IV",
+    "gistGroupTitle": "Group IV: Security & Transport Protocols",
+    "prompt": "Sau đợt nhiều node join, finger table của nhiều node chưa được cập nhật nhưng successor pointer đều đúng. Lookup trong Chord sẽ thế nào?",
+    "options": [
+      {
+        "id": "5245b3c5-5988-4020-8f98-c415adc12c0e",
+        "label": "A",
+        "text": "Lookup vẫn đúng nhưng tốn nhiều hop hơn"
+      },
+      {
+        "id": "5a256eb5-c64d-4527-b5a9-6b6b8c7951bf",
+        "label": "B",
+        "text": "Lookup trả về sai node cho một phần key"
+      },
+      {
+        "id": "bec3bb8c-8d00-4eba-b314-b6f70c5bc4d8",
+        "label": "C",
+        "text": "Lookup thất bại vì finger table đang bị sai"
+      },
+      {
+        "id": "d01aefb2-bc59-4f64-8b69-9b12ad170ea4",
+        "label": "D",
+        "text": "Lookup bị lặp vô hạn giữa các node mới"
+      }
+    ],
+    "correctOptionIds": [
+      "5245b3c5-5988-4020-8f98-c415adc12c0e"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Successor pointer đúng nên lookup luôn có thể đi dọc theo vòng tới đúng node phụ trách key. Finger table chưa cập nhật chỉ làm mất bớt các bước nhảy xa, khiến lookup tốn nhiều hop hơn cho tới khi fix_fingers() cập nhật lại.",
+    "keywords": [
+      "Chord",
+      "finger table",
+      "successor"
+    ],
+    "confusionNote": "Finger table tăng tốc lookup; successor pointer duy trì tính đúng đắn."
+  },
+  {
+    "id": "a76f8ca0-c07f-4df2-8284-2507c0dbf357",
+    "questionType": "singleChoice",
+    "difficulty": "Easy",
+    "chapter": 12,
+    "topic": "T23: Connection Pooling và Resource Management",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T23",
+    "gistTopicTitle": "T23: Connection Pooling và Resource Management",
+    "gistGroup": "Group III",
+    "gistGroupTitle": "Group III: I/O Optimization & Performance",
+    "prompt": "HikariCP khuyến nghị cấu hình minimumIdle như thế nào để có hiệu năng ổn định?",
+    "options": [
+      {
+        "id": "24ccecfc-fd16-4d1b-ad26-e3b79c999349",
+        "label": "A",
+        "text": "Đặt minimumIdle = 0 để tiết kiệm tài nguyên"
+      },
+      {
+        "id": "9e8664fa-d59d-49f4-b04b-cf52bbb307d5",
+        "label": "B",
+        "text": "Đặt minimumIdle lớn hơn maximumPoolSize"
+      },
+      {
+        "id": "2ab3e709-eb27-4d0d-bde3-4101252da8c0",
+        "label": "C",
+        "text": "Đặt minimumIdle = 1 và để pool tự co giãn"
+      },
+      {
+        "id": "676fabdd-ca91-40da-8426-03d852a1f84d",
+        "label": "D",
+        "text": "Không đặt, để mặc định bằng maximumPoolSize"
+      }
+    ],
+    "correctOptionIds": [
+      "676fabdd-ca91-40da-8426-03d852a1f84d"
+    ],
+    "answerStatus": "verified",
+    "explanation": "HikariCP khuyến nghị không đặt minimumIdle; khi đó giá trị này bằng maximumPoolSize và pool có kích thước cố định. Kết nối luôn sẵn sàng nên khi tải tăng đột ngột, request không phải chờ tạo kết nối mới.",
+    "keywords": [
+      "HikariCP",
+      "minimumIdle",
+      "maximumPoolSize"
+    ],
+    "confusionNote": "minimumIdle bằng maximumPoolSize là hành vi mặc định khi không cấu hình riêng."
+  },
+  {
+    "id": "4a51232c-a5a5-4d1f-b262-d8e42030a841",
+    "questionType": "singleChoice",
+    "difficulty": "Easy",
+    "chapter": 10,
+    "topic": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T05",
+    "gistTopicTitle": "T05: Unix Domain Sockets và Inter-Process Communication",
+    "gistGroup": "Group I",
+    "gistGroupTitle": "Group I: Advanced Socket Programming",
+    "prompt": "Unix Domain Socket sử dụng address family nào?",
+    "options": [
+      {
+        "id": "8ac1961d-b9d8-405f-8269-d0cdc82f52da",
+        "label": "A",
+        "text": "AF_UNIX (còn gọi là AF_LOCAL)"
+      },
+      {
+        "id": "7f39e5b8-b18e-4699-a088-3447f47d4da0",
+        "label": "B",
+        "text": "AF_INET với địa chỉ 127.0.0.1"
+      },
+      {
+        "id": "60937214-21bc-4150-b3a1-942a70696f84",
+        "label": "C",
+        "text": "AF_PACKET"
+      },
+      {
+        "id": "5d3a8e42-c442-4d69-acc2-edfbc281342b",
+        "label": "D",
+        "text": "AF_NETLINK"
+      }
+    ],
+    "correctOptionIds": [
+      "8ac1961d-b9d8-405f-8269-d0cdc82f52da"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Unix Domain Socket dùng address family AF_UNIX, còn có tên tương thích AF_LOCAL trên nhiều hệ thống. Nó giao tiếp nội máy và không dùng địa chỉ IP.",
+    "keywords": [
+      "Unix Domain Socket",
+      "AF_UNIX",
+      "IPC"
+    ],
+    "confusionNote": "127.0.0.1 thuộc AF_INET và là socket IP loopback, không phải Unix Domain Socket."
+  },
+  {
+    "id": "399cd2bd-9232-45be-9509-487cfcf1513c",
+    "questionType": "singleChoice",
+    "difficulty": "Medium",
+    "chapter": 10,
+    "topic": "T01: Non-blocking I/O và Event-driven Programming",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T01",
+    "gistTopicTitle": "T01: Non-blocking I/O và Event-driven Programming",
+    "gistGroup": "Group I",
+    "gistGroupTitle": "Group I: Advanced Socket Programming",
+    "prompt": "Trong Netty, vì sao không nên gọi JDBC blocking trực tiếp trong ChannelHandler chạy trên worker EventLoop?",
+    "options": [
+      {
+        "id": "93407d2e-ea58-42b1-8b4f-b6a359a98d70",
+        "label": "A",
+        "text": "JDBC không tương thích với ByteBuf của Netty"
+      },
+      {
+        "id": "39404528-a0a7-4cc1-9aac-b6d0e7f93b3c",
+        "label": "B",
+        "text": "Netty tự đóng channel khi handler chạy quá 1 giây"
+      },
+      {
+        "id": "d9aa0fb6-1a60-4d42-abaf-543871354cef",
+        "label": "C",
+        "text": "bossGroup sẽ ngừng accept kết nối mới vĩnh viễn"
+      },
+      {
+        "id": "6607632c-c871-44f6-bb43-ac2dec0e98c6",
+        "label": "D",
+        "text": "EventLoop bị chặn làm trễ mọi channel dùng chung"
+      }
+    ],
+    "correctOptionIds": [
+      "6607632c-c871-44f6-bb43-ac2dec0e98c6"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Một EventLoop chạy trên một thread và thường phục vụ nhiều channel, nên lời gọi JDBC blocking làm trễ mọi channel dùng chung loop đó. Cần chuyển việc blocking sang executor riêng để EventLoop tiếp tục xử lý I/O.",
+    "keywords": [
+      "Netty EventLoop",
+      "JDBC blocking",
+      "thread pool"
+    ],
+    "confusionNote": "Một thao tác blocking có thể ảnh hưởng nhiều channel dùng chung EventLoop, không chỉ channel đang xử lý."
+  },
+  {
+    "id": "ba991dd7-c3f3-446c-9386-4e4ef0e045d3",
+    "questionType": "singleChoice",
+    "difficulty": "Medium",
+    "chapter": 15,
+    "topic": "T48: Game State Synchronization - Authoritative Server",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T48",
+    "gistTopicTitle": "T48: Game State Synchronization - Authoritative Server",
+    "gistGroup": "Group VI",
+    "gistGroupTitle": "Group VI: Concurrent Programming & Multiplayer Applications",
+    "prompt": "Vì sao autoscale game server stateful khó hơn web server stateless?",
+    "options": [
+      {
+        "id": "9c15a8f9-3c94-466c-bfc6-d9ab1f306640",
+        "label": "A",
+        "text": "Mọi máy trong cụm phải giữ cùng một mức sử dụng CPU"
+      },
+      {
+        "id": "198597cd-42ac-4e1f-a98e-9b19049c0b66",
+        "label": "B",
+        "text": "Thêm máy mới buộc mọi client phải đăng ký lại tài khoản"
+      },
+      {
+        "id": "5a90a16c-9b7c-4f2d-bca7-eb490e10d8e9",
+        "label": "C",
+        "text": "Thêm máy mới làm thay đổi tick rate của các trận đang chạy"
+      },
+      {
+        "id": "d2246451-a7c9-452c-ac99-6443d074ade5",
+        "label": "D",
+        "text": "Trận đang chạy nằm trong bộ nhớ của máy nên khó di chuyển"
+      }
+    ],
+    "correctOptionIds": [
+      "d2246451-a7c9-452c-ac99-6443d074ade5"
+    ],
+    "answerStatus": "verified",
+    "explanation": "State của trận đang chạy nằm trong bộ nhớ server, nên không thể tùy ý chuyển máy như một yêu cầu web stateless. Scale-in thường phải chờ trận kết thúc, còn scale-out có thể cấp server cho trận mới.",
+    "keywords": [
+      "stateful server",
+      "scale-in",
+      "scale-out"
+    ],
+    "confusionNote": "Thêm máy mới không giúp ngay cho trận đang quá tải; máy mới chỉ nhận các trận mới, còn trận cũ vẫn gắn với máy đang giữ state."
+  },
+  {
+    "id": "e2ab4378-dca3-4a16-b440-67f12795acce",
+    "questionType": "singleChoice",
+    "difficulty": "Medium",
+    "chapter": 12,
+    "topic": "T19: Async I/O Patterns - asyncio vs Twisted vs Tornado",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T19",
+    "gistTopicTitle": "T19: Async I/O Patterns - asyncio vs Twisted vs Tornado",
+    "gistGroup": "Group III",
+    "gistGroupTitle": "Group III: I/O Optimization & Performance",
+    "prompt": "asyncio.TaskGroup (Python 3.11) xử lý thế nào khi một task con ném lỗi?",
+    "options": [
+      {
+        "id": "b6fe0a28-2a51-44c5-a263-5d9913144452",
+        "label": "A",
+        "text": "Hủy các task còn lại và ném ra ExceptionGroup"
+      },
+      {
+        "id": "25ffbefd-0c5c-4133-8a78-9d34ac74261e",
+        "label": "B",
+        "text": "Bỏ qua lỗi và chờ các task khác chạy hoàn tất"
+      },
+      {
+        "id": "d1239d85-3279-4697-adde-8265d7ccaf3e",
+        "label": "C",
+        "text": "Khởi động lại task lỗi tối đa 3 lần rồi bỏ qua"
+      },
+      {
+        "id": "50cd4a1a-f3e9-4808-82ea-5d2715c1d268",
+        "label": "D",
+        "text": "Dừng toàn bộ chương chình bằng sys.exit()"
+      }
+    ],
+    "correctOptionIds": [
+      "b6fe0a28-2a51-44c5-a263-5d9913144452"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Khi task con lỗi, TaskGroup hủy các task còn lại và chờ chúng kết thúc khi rời khối async with. Sau đó lỗi được báo dưới dạng ExceptionGroup, có thể chứa nhiều lỗi.",
+    "keywords": [
+      "asyncio",
+      "TaskGroup",
+      "ExceptionGroup"
+    ],
+    "confusionNote": "TaskGroup không tự khởi động lại task lỗi."
+  },
+  {
+    "id": "2f201543-1cc4-4e74-98e0-cfe8b5b14175",
+    "questionType": "singleChoice",
+    "difficulty": "Hard",
+    "chapter": 12,
+    "topic": "T21: Memory-Mapped Files và Network Programming",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "T21",
+    "gistTopicTitle": "T21: Memory-Mapped Files và Network Programming",
+    "gistGroup": "Group III",
+    "gistGroupTitle": "Group III: I/O Optimization & Performance",
+    "prompt": "Server đa core map rồi unmap một vùng 4 KB cho mỗi bản ghi được đọc; hiệu năng rất thấp dù dữ liệu đã nằm trong page cache. Nguyên nhân và hướng sửa là gì?",
+    "options": [
+      {
+        "id": "7dac2afb-85d4-47d9-bfc6-c47aeee8c491",
+        "label": "A",
+        "text": "Thiếu cờ MAP_SHARED; cần thêm cờ này vào mỗi lần map"
+      },
+      {
+        "id": "dd449917-d3c4-4cc4-aee6-69ce5bca16bb",
+        "label": "B",
+        "text": "File quá nhỏ; cần ghép các bản ghi thành một file lớn hơn"
+      },
+      {
+        "id": "706b6676-d4e5-4ee7-9ff1-ced61a0b1546",
+        "label": "C",
+        "text": "Thiếu msync(); cần gọi msync() sau mỗi lần đọc bản ghi"
+      },
+      {
+        "id": "de582e01-bd35-4862-84ad-c88a1de62b04",
+        "label": "D",
+        "text": "Chi phí map/unmap lặp lại; cần map cửa sổ lớn và dùng lại"
+      }
+    ],
+    "correctOptionIds": [
+      "de582e01-bd35-4862-84ad-c88a1de62b04"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Map/unmap liên tục gây chi phí syscall và cập nhật cấu trúc ánh xạ bộ nhớ, có thể làm phát sinh tranh chấp page table và TLB giữa các core. Ánh xạ cửa sổ lớn rồi tái sử dụng giúp giảm chi phí này.",
+    "keywords": [
+      "mmap",
+      "page table",
+      "TLB"
+    ],
+    "confusionNote": "Dữ liệu đã ở page cache không làm cho thao tác map/unmap lặp lại trở nên miễn phí."
   }
 ]
