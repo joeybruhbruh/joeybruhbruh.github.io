@@ -1,0 +1,2646 @@
+[
+  {
+    "id": "9fd7ea36-da54-4486-846e-0244ff19e869",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 1,
+    "topic": "Tổng quan & Cơ bản",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về ICMP Echo Request/Reply.",
+    "options": [
+      {
+        "id": "6760875f-4c89-4783-8822-ce19957c4ad6",
+        "label": "A",
+        "text": "Echo Reply có Type = 0"
+      },
+      {
+        "id": "23eda9ae-e093-4cf0-b0be-6b478ac05365",
+        "label": "B",
+        "text": "Echo Reply phải chứa lại nguyên payload của Echo Request"
+      },
+      {
+        "id": "4bdf5b8e-f464-4fe5-b411-deeb6454151d",
+        "label": "C",
+        "text": "Echo Request được gửi tới port 7 giống dịch vụ Echo"
+      },
+      {
+        "id": "85bd59cf-8eb1-418f-bcc9-a51321185154",
+        "label": "D",
+        "text": "RFC 792 bắt buộc Identifier phải bằng PID tiến chình"
+      }
+    ],
+    "correctOptionIds": [
+      "6760875f-4c89-4783-8822-ce19957c4ad6",
+      "23eda9ae-e093-4cf0-b0be-6b478ac05365"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Echo Reply có Type 0 (Echo Request là Type 8), và RFC 792 yêu cầu dữ liệu nhận trong Echo Request phải được trả lại nguyên vẹn trong Echo Reply. C sai vì ICMP chạy trực tiếp trên IP, không có port; D sai vì Identifier chỉ dùng để ghép cặp, dùng PID là quy ước cài đặt chứ không phải yêu cầu của RFC.",
+    "keywords": [
+      "ICMP Echo",
+      "Echo Reply",
+      "payload",
+      "RFC 792"
+    ],
+    "confusionNote": "Dịch vụ Echo ở port 7 chạy trên TCP/UDP, khác với ICMP Echo mà ping sử dụng."
+  },
+  {
+    "id": "39734e41-f371-4585-b536-e84f9c365af8",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về sliding window ở sender.",
+    "options": [
+      {
+        "id": "95488e64-5e87-47ae-8d43-6cb761750c09",
+        "label": "A",
+        "text": "Cho phép nhiều gói chưa ACK cùng trên đường truyền"
+      },
+      {
+        "id": "23589430-d84d-49d5-8eca-759cd42ca8d8",
+        "label": "B",
+        "text": "Kích thước window giới hạn lượng dữ liệu in-flight"
+      },
+      {
+        "id": "f357cd40-7198-4a27-a24d-92fcd192bbc1",
+        "label": "C",
+        "text": "Window càng lớn thì xác suất mất gói càng thấp"
+      },
+      {
+        "id": "0d954952-4037-4d1d-a52b-c229ad0d00cb",
+        "label": "D",
+        "text": "Window luôn cố định bằng 1 trong Go-Back-N"
+      }
+    ],
+    "correctOptionIds": [
+      "95488e64-5e87-47ae-8d43-6cb761750c09",
+      "23589430-d84d-49d5-8eca-759cd42ca8d8"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Sliding window cho sender nhiều gói chưa được xác nhận cùng nằm trên đường truyền; giới hạn cửa sổ kiểm soát lượng dữ liệu đang in-flight. Kích thước cửa sổ không làm xác suất mất gói tự giảm, và Go-Back-N cho phép cửa sổ lớn hơn 1.",
+    "keywords": [
+      "sliding window",
+      "in-flight",
+      "Go-Back-N"
+    ],
+    "confusionNote": "Cửa sổ lớn tăng dữ liệu đang truyền, không đảm bảo giảm mất gói."
+  },
+  {
+    "id": "a9878cf0-f5b7-499d-af6c-5f454767fa74",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về synchronized trong Java.",
+    "options": [
+      {
+        "id": "2dde1ff6-a697-4955-9f37-3d7869b4f219",
+        "label": "A",
+        "text": "synchronized trên hai object khác nhau vẫn loại trừ lẫn nhau"
+      },
+      {
+        "id": "5a9fceb0-9f68-4ec6-9893-c74c1c62c9bc",
+        "label": "B",
+        "text": "Thread lấy khóa sau thấy được thay đổi của thread trước"
+      },
+      {
+        "id": "807220a8-712f-4099-859c-4310c60bb2f1",
+        "label": "C",
+        "text": "Đảm bảo các thread vào critical section theo thứ tự FIFO"
+      },
+      {
+        "id": "63fb9f16-69c0-448d-b9f0-7ba82f04a15a",
+        "label": "D",
+        "text": "Đảm bảo loại trừ lẫn nhau giữa các thread dùng cùng monitor"
+      }
+    ],
+    "correctOptionIds": [
+      "5a9fceb0-9f68-4ec6-9893-c74c1c62c9bc",
+      "63fb9f16-69c0-448d-b9f0-7ba82f04a15a"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Khi một thread nhả monitor, các thay đổi trước đó happens-before lần lấy monitor sau trên cùng object, nên thread sau thấy chúng. synchronized bảo đảm loại trừ lẫn nhau giữa các thread cùng dùng một monitor; hai object khác nhau có khóa riêng và không bảo đảm FIFO.",
+    "keywords": [
+      "synchronized",
+      "monitor",
+      "happens-before"
+    ],
+    "confusionNote": "Khóa gắn với từng monitor, không phải một khóa toàn cục cho mọi object."
+  },
+  {
+    "id": "2922c84a-b76d-4a84-8783-75837e5ea0d0",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 5,
+    "topic": "UDP (Datagram) (TH2)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các cách đảm bảo toàn vẹn dữ liệu file truyền qua reliable UDP.",
+    "options": [
+      {
+        "id": "9466b5e3-3955-43a6-af6e-56088eae1fbb",
+        "label": "A",
+        "text": "Dùng sequence number để phát hiện bit bị lật trong payload"
+      },
+      {
+        "id": "33e61752-75c1-4bd2-9cc1-ede3271939e8",
+        "label": "B",
+        "text": "Tin cậy hoàn toàn vào UDP checksum 16 bit"
+      },
+      {
+        "id": "575f369f-4e43-4a9b-8720-ea57f58e077e",
+        "label": "C",
+        "text": "Thêm CRC32 cho từng chunk, loại bỏ chunk sai để được gửi lại"
+      },
+      {
+        "id": "e1b356b2-98e6-4d0c-b813-d41908edcd73",
+        "label": "D",
+        "text": "So sánh hash SHA-256 của toàn file ở cuối phiên"
+      }
+    ],
+    "correctOptionIds": [
+      "575f369f-4e43-4a9b-8720-ea57f58e077e",
+      "e1b356b2-98e6-4d0c-b813-d41908edcd73"
+    ],
+    "answerStatus": "verified",
+    "explanation": "CRC32 trên từng chunk phát hiện chunk hỏng để loại bỏ và chờ gửi lại, còn so sánh SHA-256 của toàn file ở cuối phiên xác nhận file ghép lại đúng hoàn toàn. UDP checksum 16 bit khá yếu và có thể bỏ sót lỗi, nên không thể tin cậy hoàn toàn; sequence number chỉ cho biết thứ tự và gói thiếu.",
+    "keywords": [
+      "SHA-256",
+      "toàn vẹn dữ liệu",
+      "reliable UDP"
+    ],
+    "confusionNote": "Sequence number phát hiện thiếu hoặc sai thứ tự gói, không phát hiện bit bị lật."
+  },
+  {
+    "id": "ecbcd3f0-672b-447e-a336-7745d09aece6",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng khi so sánh Go-Back-N và Selective Repeat.",
+    "options": [
+      {
+        "id": "8a51fddf-785c-4ea3-9244-d4b9fa0cf93b",
+        "label": "A",
+        "text": "Receiver Go-Back-N buffer gói out-of-order rồi ACK từng gói"
+      },
+      {
+        "id": "5f403580-345e-4ecc-b517-413ef1691b85",
+        "label": "B",
+        "text": "Receiver Selective Repeat cần buffer để giữ gói out-of-order"
+      },
+      {
+        "id": "ceda5a7b-044d-4a3a-948c-f2c859fe31b1",
+        "label": "C",
+        "text": "Selective Repeat luôn tốn băng thông retransmit hơn Go-Back-N khi mất gói"
+      },
+      {
+        "id": "870192fa-363f-4ef4-8251-fb53b2db86f0",
+        "label": "D",
+        "text": "Go-Back-N có thể chỉ cần một timer cho gói cũ nhất chưa được ACK"
+      }
+    ],
+    "correctOptionIds": [
+      "5f403580-345e-4ecc-b517-413ef1691b85",
+      "870192fa-363f-4ef4-8251-fb53b2db86f0"
+    ],
+    "answerStatus": "inferred",
+    "explanation": "Selective Repeat lưu các gói đến ngoài thứ tự để giao lại khi đủ dữ liệu liên tục. Go-Back-N thường loại bỏ gói ngoài thứ tự và có thể dùng một timer cho gói cũ nhất chưa được ACK; khi mất gói, Selective Repeat thường tránh truyền lại các gói đã nhận.",
+    "keywords": [
+      "Go-Back-N",
+      "Selective Repeat",
+      "out-of-order"
+    ],
+    "confusionNote": "Buffer gói ngoài thứ tự là đặc trưng của Selective Repeat, không phải Go-Back-N."
+  },
+  {
+    "id": "261265d7-3b5d-46bf-85f4-266d15079a0d",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 1,
+    "topic": "Tổng quan & Cơ bản",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng khi đọc kết quả MTR.",
+    "options": [
+      {
+        "id": "b3483d28-35ef-44d7-9075-ef6c6f0a977b",
+        "label": "A",
+        "text": "MTR gửi probe liên tục tới mọi hop và thống kê loss, RTT"
+      },
+      {
+        "id": "921c76a9-c414-4da0-87ad-dd6c7aace635",
+        "label": "B",
+        "text": "Loss 30% ở hop 3 chứng tỏ đích cũng đang mất 30% gói"
+      },
+      {
+        "id": "7a6cb653-d437-4f07-aaf6-56ed0ab65977",
+        "label": "C",
+        "text": "MTR chỉ gửi được ICMP Echo, không hỗ trợ probe TCP hoặc UDP"
+      },
+      {
+        "id": "30729e40-da43-4bd7-a13a-6a41f6301f58",
+        "label": "D",
+        "text": "Loss chỉ có ở hop giữa thường là do router rate-limit ICMP"
+      }
+    ],
+    "correctOptionIds": [
+      "b3483d28-35ef-44d7-9075-ef6c6f0a977b",
+      "30729e40-da43-4bd7-a13a-6a41f6301f58"
+    ],
+    "answerStatus": "verified",
+    "explanation": "MTR lặp probe qua các hop và thống kê RTT cùng tỷ lệ phản hồi theo thời gian. Loss ở hop trung gian nhưng không xuất hiện ở các hop sau thường phản ánh rate-limit hoặc ưu tiên thấp cho phản hồi ICMP của router, chứ không chứng minh lưu lượng chuyển tiếp bị mất.",
+    "keywords": [
+      "MTR",
+      "RTT",
+      "ICMP rate-limit"
+    ],
+    "confusionNote": "Tỷ lệ loss tại một hop không đồng nghĩa tỷ lệ mất gói tới đích."
+  },
+  {
+    "id": "dead8c78-57bc-4595-9a6f-7b1e05b9b002",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 5,
+    "topic": "UDP (Datagram) (TH2)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Header tự định nghĩa cho reliable UDP nên chứa những trường nào?",
+    "options": [
+      {
+        "id": "387ad2c5-198d-480d-a611-03e20754b076",
+        "label": "A",
+        "text": "Sequence number của gói dữ liệu"
+      },
+      {
+        "id": "6ca0f8bc-eabd-4480-889b-ed8ee4ab954b",
+        "label": "B",
+        "text": "TTL để giới hạn số hop gói đi qua"
+      },
+      {
+        "id": "b1bd3c0f-e3f9-479f-b0eb-cd9031942d2b",
+        "label": "C",
+        "text": "Địa chỉ MAC đích để switch chuyển đúng cổng"
+      },
+      {
+        "id": "6ed1cf92-94f3-4841-b98e-519049b79ebb",
+        "label": "D",
+        "text": "Loại gói như DATA, ACK, FIN"
+      }
+    ],
+    "correctOptionIds": [
+      "387ad2c5-198d-480d-a611-03e20754b076",
+      "6ed1cf92-94f3-4841-b98e-519049b79ebb"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Sequence number giúp phát hiện gói mất, gói trùng và sắp xếp lại thứ tự; trường loại gói giúp bên nhận phân biệt DATA, ACK và FIN để xử lý đúng. TTL đã có trong IP header và địa chỉ MAC đích thuộc frame tầng liên kết, nên không cần đưa vào header của ứng dụng.",
+    "keywords": [
+      "sequence number",
+      "reliable UDP",
+      "header"
+    ],
+    "confusionNote": "TTL thuộc IP và giới hạn số hop, không đánh số thứ tự truyền của ứng dụng."
+  },
+  {
+    "id": "ca65e972-4821-48a8-beb0-30f83edc3e73",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 5,
+    "topic": "UDP (Datagram) (TH2)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "RTO đặt quá nhỏ so với RTT thực tế gây ra những hệ quả nào?",
+    "options": [
+      {
+        "id": "e008d77c-e447-4d62-bd3b-7b74071764e8",
+        "label": "A",
+        "text": "Retransmit giả (spurious retransmission), lãng phí băng thông"
+      },
+      {
+        "id": "04a550f1-cb22-482b-8a8d-8cff02e9949c",
+        "label": "B",
+        "text": "Phục hồi chậm khi gói bị mất thật"
+      },
+      {
+        "id": "bb057f39-fb1a-4fd5-9864-8dc2181e917b",
+        "label": "C",
+        "text": "Receiver nhận nhiều gói trùng lặp hơn"
+      },
+      {
+        "id": "ffb57959-d1df-4aab-ab4e-5aa4c0ea2849",
+        "label": "D",
+        "text": "Giảm độ trễ đầu cuối mà không có tác dụng phụ"
+      }
+    ],
+    "correctOptionIds": [
+      "e008d77c-e447-4d62-bd3b-7b74071764e8",
+      "bb057f39-fb1a-4fd5-9864-8dc2181e917b"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Khi RTO nhỏ hơn RTT, bộ định thời hết hạn trước khi ACK kịp về nên sender gửi lại cả những gói đã đến nơi. Hệ quả là lãng phí băng thông và receiver nhận nhiều gói trùng lặp. B là hệ quả của RTO quá lớn, còn D sai vì retransmit giả có thể làm nghẽn mạng thêm.",
+    "keywords": [
+      "RTO",
+      "RTT",
+      "spurious retransmission"
+    ],
+    "confusionNote": "RTO quá nhỏ thường làm tăng retransmit giả, không làm phục hồi khi mất gói chậm hơn."
+  },
+  {
+    "id": "46f29124-6e55-4a58-a663-490e382dab23",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 1,
+    "topic": "Tổng quan & Cơ bản",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Raw socket ICMP nhận bản sao của mọi gói ICMP tới host. Chương chình ping cần làm gì để lọc đúng reply của chính nó?",
+    "options": [
+      {
+        "id": "081b39ca-ce53-4000-8816-49e8d1ed031b",
+        "label": "A",
+        "text": "So khớp Identifier với giá trị riêng của tiến chình (vd PID & 0xFFFF)"
+      },
+      {
+        "id": "b27dbbc0-5440-40b4-b568-f31c338d209f",
+        "label": "B",
+        "text": "Bind raw socket vào một port riêng để kernel lọc reply"
+      },
+      {
+        "id": "2669543c-0f9e-4a02-b455-67927b488ee6",
+        "label": "C",
+        "text": "Chỉ nhận gói có TTL bằng đúng TTL đã gửi"
+      },
+      {
+        "id": "c4e264b5-3d1f-4271-b819-13e31a129dde",
+        "label": "D",
+        "text": "Chỉ xử lý gói có Type = 0 (Echo Reply)"
+      }
+    ],
+    "correctOptionIds": [
+      "081b39ca-ce53-4000-8816-49e8d1ed031b",
+      "c4e264b5-3d1f-4271-b819-13e31a129dde"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Raw socket ICMP nhận mọi gói ICMP tới host nên chương chình ping phải lọc Type = 0 (Echo Reply) và đối chiếu Identifier (thường là PID & 0xFFFF) để ghép đúng phản hồi của tiến chình mình. ICMP không dùng port như TCP/UDP và TTL trên đường về sẽ giảm.",
+    "keywords": [
+      "raw socket",
+      "ICMP",
+      "Echo Reply",
+      "Identifier"
+    ],
+    "confusionNote": "Không thể bind raw socket theo port vì ICMP không có khái niệm cổng vận chuyển."
+  },
+  {
+    "id": "b9b285a3-6bd6-4148-bcc8-c8f5a1f8cdd9",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Worker dùng chung cache kết quả tra cứu backend. Chọn các cách tránh lỗi check-then-act.",
+    "options": [
+      {
+        "id": "69281dce-a3a3-4096-882d-d41f34d87c6b",
+        "label": "A",
+        "text": "if (!map.containsKey(k)) map.put(k, load(k)) trên ConcurrentHashMap là thao tác atomic"
+      },
+      {
+        "id": "2cc85957-4594-4a92-b2b8-62e1b27d828e",
+        "label": "B",
+        "text": "Khai báo tham chiếu map là volatile là đủ"
+      },
+      {
+        "id": "3cd88354-0140-4855-9d29-b1d8632fab09",
+        "label": "C",
+        "text": "Dùng map.computeIfAbsent(k, this::load) trên ConcurrentHashMap"
+      },
+      {
+        "id": "a1848efa-db6d-4371-b5c3-7c1556498578",
+        "label": "D",
+        "text": "Dùng putIfAbsent hoặc khóa theo key bao trọn thao tác kiểm tra và ghi"
+      }
+    ],
+    "correctOptionIds": [
+      "3cd88354-0140-4855-9d29-b1d8632fab09",
+      "a1848efa-db6d-4371-b5c3-7c1556498578"
+    ],
+    "answerStatus": "verified",
+    "explanation": "computeIfAbsent thực hiện kiểm tra và tính giá trị thiếu theo cơ chế nguyên tử của ConcurrentHashMap cho khóa đó. containsKey rồi put là hai thao tác riêng, còn volatile chỉ đảm bảo khả năng nhìn thấy tham chiếu chứ không làm chuỗi thao tác thành atomic.",
+    "keywords": [
+      "ConcurrentHashMap",
+      "computeIfAbsent",
+      "atomicity"
+    ],
+    "confusionNote": "ConcurrentHashMap bảo vệ từng thao tác, không tự ghép nhiều thao tác riêng thành một giao dịch."
+  },
+  {
+    "id": "4eb58c40-415b-4e9e-ae6b-f7f1acda3c29",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 5,
+    "topic": "UDP (Datagram) (TH2)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Khi nào việc tự xây dựng reliable UDP hợp lý hơn dùng TCP?",
+    "options": [
+      {
+        "id": "bb767ce9-1319-4743-aee3-34bc611c3f3b",
+        "label": "A",
+        "text": "Khi muốn luôn nhanh hơn TCP trong mọi điều kiện mạng"
+      },
+      {
+        "id": "d572f61a-0284-41cf-a1dc-e8777a0b2df7",
+        "label": "B",
+        "text": "Khi muốn bỏ congestion control để chiếm tối đa băng thông"
+      },
+      {
+        "id": "9c566331-2935-45d7-833b-e9221f830ba7",
+        "label": "C",
+        "text": "Khi cần nhiều stream độc lập, tránh head-of-line blocking"
+      },
+      {
+        "id": "29bbc407-542a-40d5-837f-7c2d459b96c8",
+        "label": "D",
+        "text": "Khi cần bỏ dữ liệu quá hạn cho ứng dụng real-time"
+      }
+    ],
+    "correctOptionIds": [
+      "9c566331-2935-45d7-833b-e9221f830ba7",
+      "29bbc407-542a-40d5-837f-7c2d459b96c8"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Giao thức dựa trên UDP có thể thiết kế reliability riêng theo từng stream để một luồng bị mất gói không chặn luồng khác, đồng thời cho phép ứng dụng bỏ dữ liệu đã quá hạn. Bỏ congestion control không phải cách an toàn hay hợp lý để tăng tốc độ truyền.",
+    "keywords": [
+      "reliable UDP",
+      "head-of-line blocking",
+      "reliability"
+    ],
+    "confusionNote": "Reliable UDP vẫn cần kiểm soát tắc nghẽn phù hợp; không bảo đảm nhanh hơn TCP trong mọi mạng."
+  },
+  {
+    "id": "805a29b5-f65c-4838-ab86-a6f78ef9669b",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "prompt": "Server dùng fixed pool 10 thread; mỗi handler submit 2 subtask (gọi 2 backend) vào chính pool đó rồi gọi future.get(). Khi có 10 request đồng thời, server treo hoàn toàn. Chọn các nhận định đúng.",
+    "options": [
+      {
+        "id": "529df1a5-39d8-4204-a1df-8e7209488041",
+        "label": "A",
+        "text": "Mọi thread chờ subtask nên không còn thread để chạy chúng"
+      },
+      {
+        "id": "4c9a9aad-4e4b-4cd9-8962-1626e8803d56",
+        "label": "B",
+        "text": "Tăng hàng đợi lên không giới hạn sẽ giải quyết triệt để"
+      },
+      {
+        "id": "b25c0825-7124-4681-a266-2220f941533c",
+        "label": "C",
+        "text": "Dùng pool riêng cho subtask hoặc xử lý bất đồng bộ"
+      },
+      {
+        "id": "7bac43d4-d4c5-425f-a519-0059bfd200f3",
+        "label": "D",
+        "text": "Thêm synchronized vào handler sẽ khắc phục tình trạng treo"
+      }
+    ],
+    "correctOptionIds": [
+      "529df1a5-39d8-4204-a1df-8e7209488041",
+      "b25c0825-7124-4681-a266-2220f941533c"
+    ],
+    "answerStatus": "inferred",
+    "explanation": "Cả 10 worker đều chờ Future trong khi các subtask cần chính pool đó để chạy, tạo thread starvation deadlock. Dùng pool riêng hoặc tổ chức xử lý bất đồng bộ để worker không chặn chờ công việc đang xếp sau trong cùng pool.",
+    "keywords": [
+      "thread starvation",
+      "Future.get",
+      "ExecutorService"
+    ],
+    "confusionNote": "Hàng đợi lớn hơn không tạo thêm worker để chạy subtask."
+  },
+  {
+    "id": "65b41fbb-7517-4a32-b20c-aca406c5b853",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "So sánh thread-per-connection (platform thread) và event-driven NIO. Chọn các nhận định đúng.",
+    "options": [
+      {
+        "id": "e34e7ad5-0684-4c68-94d6-db666180b26b",
+        "label": "A",
+        "text": "Thread-per-connection có code tuần tự dễ đọc, dễ debug"
+      },
+      {
+        "id": "0232bae0-cdeb-41d5-af96-f9dc669e6fb3",
+        "label": "B",
+        "text": "Event-driven luôn có latency thấp hơn ở mọi mức tải"
+      },
+      {
+        "id": "da53d89a-1696-410e-83ac-2ea3c3484582",
+        "label": "C",
+        "text": "Thread-per-connection không chịu ảnh hưởng của context switching"
+      },
+      {
+        "id": "4f83d9cf-4440-4d5f-a4c1-3620c3e6a2e0",
+        "label": "D",
+        "text": "Event-driven tốn ít bộ nhớ hơn khi nhiều kết nối idle"
+      }
+    ],
+    "correctOptionIds": [
+      "e34e7ad5-0684-4c68-94d6-db666180b26b",
+      "4f83d9cf-4440-4d5f-a4c1-3620c3e6a2e0"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Thread-per-connection cho phép viết xử lý theo luồng tuần tự và thường dễ lần theo stack trace. Event-driven có thể giảm số thread và bộ nhớ khi nhiều kết nối nhàn rỗi, nhưng không luôn có latency thấp hơn ở mọi tải.",
+    "keywords": [
+      "thread-per-connection",
+      "event-driven",
+      "NIO"
+    ],
+    "confusionNote": "Ít thread hơn không tự động đồng nghĩa latency thấp hơn."
+  },
+  {
+    "id": "b9ab1b8e-dda8-4453-b2bf-a8e4d8d99bab",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 1,
+    "topic": "Tổng quan & Cơ bản",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Thiết kế tool ping đồng thời 1000 host trong một tiến chình. Chọn các quyết định thiết kế đúng.",
+    "options": [
+      {
+        "id": "f36e3c7d-81ea-474f-8d0a-bbe7cf9c1197",
+        "label": "A",
+        "text": "Dùng một raw socket chung, phân biệt reply theo IP nguồn + Sequence, nhận bằng select/epoll"
+      },
+      {
+        "id": "1d31c0ce-3316-4b0a-9d06-1cc378a4bfbd",
+        "label": "B",
+        "text": "Nhúng timestamp gửi vào payload để tính RTT ngay khi nhận reply"
+      },
+      {
+        "id": "414cde38-8554-471b-9b67-780bc3e39760",
+        "label": "C",
+        "text": "Mở 1000 thread, mỗi thread một raw socket; mỗi socket chỉ nhận reply của host mình"
+      },
+      {
+        "id": "fb741af6-df6f-41a3-9699-5dfe05a8934d",
+        "label": "D",
+        "text": "Bỏ tính checksum để giảm CPU vì host đích không kiểm tra"
+      }
+    ],
+    "correctOptionIds": [
+      "f36e3c7d-81ea-474f-8d0a-bbe7cf9c1197",
+      "1d31c0ce-3316-4b0a-9d06-1cc378a4bfbd"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Dùng một raw socket chung kết hợp select/epoll và phân biệt reply theo IP nguồn + Sequence cho phép giám sát 1000 host gọn trong một tiến chình. Nhúng timestamp vào payload giúp tính RTT ngay khi nhận Echo Reply mà không cần giữ bảng thời gian gửi phức tạp.",
+    "keywords": [
+      "raw socket",
+      "epoll",
+      "Sequence",
+      "RTT"
+    ],
+    "confusionNote": "Mọi raw socket ICMP đều nhận bản sao các gói ICMP tới host và tuyệt đối không được bỏ checksum."
+  },
+  {
+    "id": "7c5304a2-c7c8-44a8-b899-9c31faa3b7d5",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 6,
+    "topic": "NIC & Multicast",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về SSM trên IPv6.",
+    "options": [
+      {
+        "id": "0d472ce7-12e2-4557-9123-b6dc4c32cd7e",
+        "label": "A",
+        "text": "Dải SSM IPv6 là ff3x::/96"
+      },
+      {
+        "id": "7cb78194-31de-42fd-a225-e37c71fa0554",
+        "label": "B",
+        "text": "SSM IPv6 dùng dải ff02::/16"
+      },
+      {
+        "id": "b7bdeee5-c766-4d3b-80b2-139f8d82b9c6",
+        "label": "C",
+        "text": "Host IPv6 dùng MLDv2 để đăng ký (S,G)"
+      },
+      {
+        "id": "29cfa774-f45c-4fdc-a57a-a7b421810a77",
+        "label": "D",
+        "text": "Host IPv6 dùng IGMPv3 để báo (S,G)"
+      }
+    ],
+    "correctOptionIds": [
+      "0d472ce7-12e2-4557-9123-b6dc4c32cd7e",
+      "b7bdeee5-c766-4d3b-80b2-139f8d82b9c6"
+    ],
+    "answerStatus": "verified",
+    "explanation": "SSM trên IPv6 dùng dải ff3x::/96 (x là phạm vi), và host đăng ký cặp (S,G) bằng MLDv2, giao thức tương đương IGMPv3 của IPv4. B sai vì ff02::/16 là multicast phạm vi link-local; D sai vì IGMP chỉ dùng cho IPv4.",
+    "keywords": [
+      "SSM IPv6",
+      "ff3x::/96",
+      "MLDv2"
+    ],
+    "confusionNote": "IGMPv3 dùng cho IPv4; IPv6 dùng MLDv2."
+  },
+  {
+    "id": "a486f00f-216f-44fb-ac46-230de5d5c12b",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 6,
+    "topic": "NIC & Multicast",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Hai ứng dụng khác nhau cùng dùng nhóm 232.1.1.1 nhưng phát từ hai nguồn S1, S2 trong mạng SSM. Chọn các phát biểu đúng.",
+    "options": [
+      {
+        "id": "52ec9518-e2d2-4352-8927-a0aa67f9e405",
+        "label": "A",
+        "text": "Gây xung đột, receiver của S1 nhận lẫn dữ liệu của S2"
+      },
+      {
+        "id": "9a1e7667-a8dd-4016-a0e5-de5c535f4dd3",
+        "label": "B",
+        "text": "(S1, G) và (S2, G) là hai channel độc lập"
+      },
+      {
+        "id": "3e951b55-078a-45e8-a54b-96233dfb4838",
+        "label": "C",
+        "text": "Router buộc phải gộp hai luồng vào một cây phân phối chung"
+      },
+      {
+        "id": "818c5fee-9e49-4464-9687-d0869092945b",
+        "label": "D",
+        "text": "Không cần cơ chế cấp phát địa chỉ nhóm toàn cục như ASM vì định danh gồm cả nguồn"
+      }
+    ],
+    "correctOptionIds": [
+      "9a1e7667-a8dd-4016-a0e5-de5c535f4dd3",
+      "818c5fee-9e49-4464-9687-d0869092945b"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Trong SSM, một channel được định danh bởi cặp (S, G) chứ không chỉ bởi địa chỉ nhóm, nên (S1, 232.1.1.1) và (S2, 232.1.1.1) là hai channel độc lập, mỗi channel có cây phân phối riêng gốc tại nguồn của nó. Receiver chỉ join (S1, G) sẽ không nhận dữ liệu của S2, vì vậy các nguồn có thể dùng trùng G mà không cần cơ chế cấp phát địa chỉ nhóm toàn cục như ASM.",
+    "keywords": [
+      "SSM",
+      "(S,G)",
+      "multicast channel"
+    ],
+    "confusionNote": "Cùng địa chỉ nhóm G không làm hai nguồn thành một kênh duy nhất."
+  },
+  {
+    "id": "1203bcac-2079-47f3-98ca-c7dbb0c9405f",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 6,
+    "topic": "NIC & Multicast",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Receiver trên Linux muốn nhận dữ liệu của nhóm 239.1.1.1 port 5000. Chọn các bước cần thiết.",
+    "options": [
+      {
+        "id": "32235c36-36f1-467f-b601-0a63b4e83b5c",
+        "label": "A",
+        "text": "Gửi một gói tới 239.1.1.1 để router ghi nhận"
+      },
+      {
+        "id": "8c7bae49-4f86-4171-b10a-d3913ef10ca6",
+        "label": "B",
+        "text": "Đặt IP_MULTICAST_TTL lớn hơn 1 trên socket nhận"
+      },
+      {
+        "id": "3dc30d35-1d36-4315-8586-9b8581f628ae",
+        "label": "C",
+        "text": "Tạo UDP socket và bind vào port 5000"
+      },
+      {
+        "id": "01ebe3a6-7a38-4986-abda-f92d6c7a6bd0",
+        "label": "D",
+        "text": "Gọi setsockopt IP_ADD_MEMBERSHIP với địa chỉ nhóm và interface"
+      }
+    ],
+    "correctOptionIds": [
+      "3dc30d35-1d36-4315-8586-9b8581f628ae",
+      "01ebe3a6-7a38-4986-abda-f92d6c7a6bd0"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Receiver cần tạo UDP socket, bind vào port 5000 và tham gia nhóm multicast trên interface phù hợp bằng IP_ADD_MEMBERSHIP. IP_MULTICAST_TTL cấu hình phạm vi gói gửi đi, không phải bước để nhận nhóm.",
+    "keywords": [
+      "UDP multicast",
+      "bind",
+      "IP_ADD_MEMBERSHIP"
+    ],
+    "confusionNote": "TTL multicast áp dụng cho gói gửi; receiver cần tham gia nhóm."
+  },
+  {
+    "id": "d58af32e-fa26-48e3-8441-ae9bc591c4d6",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 6,
+    "topic": "NIC & Multicast",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "So sánh phản hồi NACK-based và ACK-based trong multicast. Chọn các phát biểu đúng.",
+    "options": [
+      {
+        "id": "53a4e56e-b5d9-4516-a57c-7a79a93416e6",
+        "label": "A",
+        "text": "ACK-based mở rộng tốt hơn khi có hàng nghìn receiver"
+      },
+      {
+        "id": "4e9a8a09-166b-43e4-8395-0cbb757aafdb",
+        "label": "B",
+        "text": "NACK-based cho sender biết chắc chắn mọi receiver đã nhận đủ dữ liệu"
+      },
+      {
+        "id": "b0bb7e45-8843-4403-b7f3-204bbd36eeac",
+        "label": "C",
+        "text": "NACK-based giảm lưu lượng phản hồi vì chỉ receiver bị mất gói mới phản hồi"
+      },
+      {
+        "id": "ba261655-6677-4f2a-bda9-60816fd3ee45",
+        "label": "D",
+        "text": "NACK-based cần cơ chế bổ sung (heartbeat/flush, ACK tùy chọn) vì sender không phân biệt được receiver im lặng do đã mất kết nối"
+      }
+    ],
+    "correctOptionIds": [
+      "b0bb7e45-8843-4403-b7f3-204bbd36eeac",
+      "ba261655-6677-4f2a-bda9-60816fd3ee45"
+    ],
+    "answerStatus": "verified",
+    "explanation": "NACK-based phản hồi chủ yếu từ receiver bị mất gói, nên giảm lưu lượng phản hồi khi receiver đông. Vì im lặng không chứng minh receiver đã nhận đủ dữ liệu, cần cơ chế bổ sung như heartbeat/flush hoặc ACK tùy chọn.",
+    "keywords": [
+      "NACK",
+      "multicast",
+      "heartbeat"
+    ],
+    "confusionNote": "NACK không xác nhận trạng thái nhận thành công của mọi receiver."
+  },
+  {
+    "id": "bafa5fcb-f2f9-46c2-9c3a-fe0862d54888",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "BBR liên tục ước lượng những đại lượng nào?",
+    "options": [
+      {
+        "id": "a567cf37-0bb9-40c8-b735-95a397d47b4b",
+        "label": "A",
+        "text": "Số duplicate ACK để kích hoạt fast recovery"
+      },
+      {
+        "id": "da9ba6f8-5cdd-4e9f-b4c3-5b4f158d0b99",
+        "label": "B",
+        "text": "BtlBw: delivery rate lớn nhất trong cửa sổ gần đây"
+      },
+      {
+        "id": "77def825-2979-4b69-a985-301e9e6f1c2b",
+        "label": "C",
+        "text": "RTprop: RTT nhỏ nhất trong cửa sổ gần đây"
+      },
+      {
+        "id": "7cce28f3-87a3-4c28-a587-968fdf79f6c1",
+        "label": "D",
+        "text": "Tỉ lệ mất gói trung bình để tính ssthresh"
+      }
+    ],
+    "correctOptionIds": [
+      "da9ba6f8-5cdd-4e9f-b4c3-5b4f158d0b99",
+      "77def825-2979-4b69-a985-301e9e6f1c2b"
+    ],
+    "answerStatus": "verified",
+    "explanation": "BBR ước lượng băng thông giao nhận lớn nhất gần đây (BtlBw) và RTT lan truyền tối thiểu (RTprop). Hai giá trị này tạo mô hình để đặt tốc độ pacing và lượng dữ liệu đang bay.",
+    "keywords": [
+      "BBR",
+      "BtlBw",
+      "RTprop"
+    ],
+    "confusionNote": "BBR không lấy duplicate ACK hay tỷ lệ mất gói làm hai đại lượng cốt lõi của mô hình."
+  },
+  {
+    "id": "b3471dd6-3873-498a-bfed-2876c5dd5466",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về CUBIC.",
+    "options": [
+      {
+        "id": "e160a3f5-d7a8-496b-a04b-08f744c93191",
+        "label": "A",
+        "text": "Có TCP-friendly region để không thua kém Reno"
+      },
+      {
+        "id": "11e64679-2f02-4590-8183-5bc8a4c07604",
+        "label": "B",
+        "text": "Dùng RTT tăng làm tín hiệu chính để giảm cwnd"
+      },
+      {
+        "id": "0ef7de8f-3b16-44be-882f-b4bd80fa3ab9",
+        "label": "C",
+        "text": "Tăng cwnd theo số ACK nhận được giống hệt Reno"
+      },
+      {
+        "id": "ce0f0963-5710-4b16-a742-461c1846207c",
+        "label": "D",
+        "text": "HyStart giúp thoát slow start sớm hơn"
+      }
+    ],
+    "correctOptionIds": [
+      "e160a3f5-d7a8-496b-a04b-08f744c93191",
+      "ce0f0963-5710-4b16-a742-461c1846207c"
+    ],
+    "answerStatus": "verified",
+    "explanation": "CUBIC có vùng TCP-friendly để cạnh tranh công bằng hơn với Reno trong một số điều kiện mạng. HyStart dùng tín hiệu delay hoặc ACK train để kết thúc slow start sớm và hạn chế tăng quá mức.",
+    "keywords": [
+      "CUBIC",
+      "TCP-friendly",
+      "HyStart"
+    ],
+    "confusionNote": "CUBIC tăng cửa sổ theo hàm thời gian dạng lập phương, không đơn giản tăng tuyến tính theo từng ACK như Reno."
+  },
+  {
+    "id": "c41cbfc8-77ab-4100-a2fa-684a7c6a9c35",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về pha Startup và Drain của BBR.",
+    "options": [
+      {
+        "id": "6ae42f4f-0624-4886-b0d1-d0c89ddf2a08",
+        "label": "A",
+        "text": "Startup kết thúc ngay khi phát hiện mất gói đầu tiên"
+      },
+      {
+        "id": "af066a74-b7fc-48c6-823c-ab4be056d04f",
+        "label": "B",
+        "text": "Startup tăng tốc độ gửi gần gấp đôi sau mỗi RTT"
+      },
+      {
+        "id": "3cd90384-302b-41d9-bcb8-84b7b5b36b5b",
+        "label": "C",
+        "text": "Drain tăng cwnd lên 4 × BDP để chiếm băng thông nhanh"
+      },
+      {
+        "id": "6aa15a8a-c343-4341-adba-af496524c7ed",
+        "label": "D",
+        "text": "Drain xả hàng đợi đã tạo ra trong pha Startup"
+      }
+    ],
+    "correctOptionIds": [
+      "af066a74-b7fc-48c6-823c-ab4be056d04f",
+      "6aa15a8a-c343-4341-adba-af496524c7ed"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Startup dùng pacing gain khoảng 2/ln(2) ≈ 2,89, đủ để tốc độ gửi tăng gần gấp đôi sau mỗi RTT khi dò băng thông; pha này kết thúc khi băng thông ước lượng ngừng tăng đáng kể, không phải ngay ở lần mất gói đầu tiên. Sau đó Drain dùng gain nhỏ hơn 1 để xả hàng đợi đã tạo ra trong Startup.",
+    "keywords": [
+      "BBR Startup",
+      "Drain",
+      "pacing gain"
+    ],
+    "confusionNote": "Startup của BBR không kết thúc chỉ vì phát hiện mất gói đầu tiên."
+  },
+  {
+    "id": "b73cbfc6-8cf2-4a62-84f0-ed6c5ee1395d",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "TCP Reno (không bật ECN) coi những sự kiện nào là tín hiệu nghẽn?",
+    "options": [
+      {
+        "id": "fd3b8193-5a57-4cf8-937f-bf970c51fe8c",
+        "label": "A",
+        "text": "Retransmission timeout (RTO) hết hạn"
+      },
+      {
+        "id": "49928fd4-41ad-4797-b272-6f5314b16644",
+        "label": "B",
+        "text": "Nhận 3 duplicate ACK"
+      },
+      {
+        "id": "43229fc6-40b2-4e29-ae67-99e2fab393c1",
+        "label": "C",
+        "text": "RTT đo được tăng dần"
+      },
+      {
+        "id": "39e2c19c-6ad0-424d-87ff-e121ce814aeb",
+        "label": "D",
+        "text": "Delivery rate đo được giảm"
+      }
+    ],
+    "correctOptionIds": [
+      "fd3b8193-5a57-4cf8-937f-bf970c51fe8c",
+      "49928fd4-41ad-4797-b272-6f5314b16644"
+    ],
+    "answerStatus": "verified",
+    "explanation": "TCP Reno là thuật toán dựa trên mất gói: RTO hết hạn và 3 duplicate ACK đều được hiểu là có segment bị mất do nghẽn, nên Reno giảm ssthresh và cwnd. Reno không dùng RTT tăng (kiểu Vegas) hay delivery rate giảm (đại lượng mà BBR đo) làm tín hiệu nghẽn.",
+    "keywords": [
+      "TCP Reno",
+      "RTO",
+      "duplicate ACK"
+    ],
+    "confusionNote": "Hai tín hiệu bị xử lý khác nhau: 3 duplicate ACK dẫn tới fast recovery, còn RTO đưa cwnd về 1 MSS và quay lại slow start."
+  },
+  {
+    "id": "1a9b75b8-f213-4089-ba67-25e2437a3ce0",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 1,
+    "topic": "Tổng quan & Cơ bản",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Theo RFC 1122/1812, trong những trường hợp nào KHÔNG được sinh ICMP error message?",
+    "options": [
+      {
+        "id": "fd3eb563-fcf3-441e-bde5-b54421af4286",
+        "label": "A",
+        "text": "Gói gây lỗi bản thân là một ICMP error message"
+      },
+      {
+        "id": "e5cbaa2d-cfdc-40ab-b8d1-a34d3e29d078",
+        "label": "B",
+        "text": "Gói gây lỗi là ICMP Echo Request"
+      },
+      {
+        "id": "2ffb4d07-6e38-42a9-86b9-8a62a8dadea6",
+        "label": "C",
+        "text": "Gói gây lỗi là fragment đầu tiên (offset = 0)"
+      },
+      {
+        "id": "85fe8a81-d537-4b96-8a19-b10b25aae856",
+        "label": "D",
+        "text": "Gói gây lỗi có địa chỉ đích broadcast hoặc multicast"
+      }
+    ],
+    "correctOptionIds": [
+      "fd3eb563-fcf3-441e-bde5-b54421af4286",
+      "85fe8a81-d537-4b96-8a19-b10b25aae856"
+    ],
+    "answerStatus": "verified",
+    "explanation": "RFC 1122/1812 cấm sinh ICMP error để đáp lại một ICMP error khác nhằm tránh vòng lặp lỗi vô tận, và cấm khi gói gốc có đích broadcast hoặc multicast nhằm tránh hàng loạt host cùng phản hồi. Echo Request là thông điệp truy vấn nên vẫn có thể gây ra ICMP error; với gói phân mảnh, chỉ các fragment có offset khác 0 mới bị loại trừ.",
+    "keywords": [
+      "ICMP",
+      "broadcast",
+      "fragment"
+    ],
+    "confusionNote": "Quy tắc loại trừ áp dụng cho các fragment không đầu; fragment đầu tiên vẫn có thể nhận ICMP error."
+  },
+  {
+    "id": "e129e2c1-bbc4-4109-82be-056b1159e55d",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 1,
+    "topic": "Tổng quan & Cơ bản",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Nhóm cần tool ping + path tracing chạy trên Linux mà không phải dùng sudo mỗi lần chạy. Chọn các phương án đúng.",
+    "options": [
+      {
+        "id": "5ad01636-d1aa-42a2-86eb-b1b1dfddf393",
+        "label": "A",
+        "text": "Đặt IP_HDRINCL trên raw socket để không cần quyền root"
+      },
+      {
+        "id": "b14b8d85-aa15-487f-a77a-bec86a2d4647",
+        "label": "B",
+        "text": "Dùng unprivileged ICMP socket; Time Exceeded từ router trả về qua recvfrom như Echo Reply"
+      },
+      {
+        "id": "b92006bf-f151-4c05-9013-63edeb472061",
+        "label": "C",
+        "text": "Dùng UDP socket với IP_RECVERR và đọc lỗi từ MSG_ERRQUEUE"
+      },
+      {
+        "id": "bcc4499f-1e2e-4c0c-a1ee-e28d5e7bd5f5",
+        "label": "D",
+        "text": "Cấp CAP_NET_RAW cho file thực thi bằng lệnh setcap"
+      }
+    ],
+    "correctOptionIds": [
+      "b92006bf-f151-4c05-9013-63edeb472061",
+      "bcc4499f-1e2e-4c0c-a1ee-e28d5e7bd5f5"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Socket UDP thường với IP_RECVERR cho phép đọc lỗi ICMP (Time Exceeded, Port Unreachable) từ MSG_ERRQUEUE mà không cần đặc quyền, như tracepath. Cách khác là cấp riêng CAP_NET_RAW cho file thực thi bằng setcap thay vì chạy với quyền root. A sai vì IP_HDRINCL vẫn cần raw socket có đặc quyền; B sai vì với ping socket, Time Exceeded không trả về qua recvfrom thông thường như Echo Reply mà phải đọc từ hàng đợi lỗi.",
+    "keywords": [
+      "IP_RECVERR",
+      "MSG_ERRQUEUE",
+      "ICMP",
+      "tracepath"
+    ],
+    "confusionNote": "Unprivileged ICMP socket thường chỉ nhận Echo Reply phù hợp, không nhận đầy đủ Time Exceeded từ router."
+  },
+  {
+    "id": "62daa35b-707c-46b4-b8cf-836a639ff4c4",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Thiết kế thí nghiệm đánh giá fairness giữa BBR và CUBIC. Chọn các quyết định đúng.",
+    "options": [
+      {
+        "id": "fa66e87f-f696-481d-b7b2-e71ea26698e5",
+        "label": "A",
+        "text": "Cho hai luồng đi qua hai bottleneck khác nhau để tránh ảnh hưởng lẫn nhau"
+      },
+      {
+        "id": "c2f181dc-9190-4b3b-afbd-be1f61da21c0",
+        "label": "B",
+        "text": "Thay đổi kích thước buffer của bottleneck so với BDP"
+      },
+      {
+        "id": "b99424a2-697f-4bb9-8b08-9787203f49cb",
+        "label": "C",
+        "text": "Chạy mỗi thử nghiệm 5 giây là đủ vì thuật toán hội tụ ngay lập tức"
+      },
+      {
+        "id": "6cc2744b-589c-47fc-81ad-c700827c353a",
+        "label": "D",
+        "text": "Lặp lại nhiều lần, báo cáo cả trung bình lẫn độ lệch chuẩn"
+      }
+    ],
+    "correctOptionIds": [
+      "c2f181dc-9190-4b3b-afbd-be1f61da21c0",
+      "6cc2744b-589c-47fc-81ad-c700827c353a"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Kích thước buffer so với BDP ảnh hưởng đáng kể đến hàng đợi, mất gói và phân chia băng thông giữa BBR với CUBIC. Lặp lại phép đo, bỏ giai đoạn khởi động và báo cáo trung bình cùng độ lệch giúp kết quả đáng tin cậy hơn.",
+    "keywords": [
+      "BBR",
+      "CUBIC",
+      "buffer",
+      "fairness"
+    ],
+    "confusionNote": "Hai luồng cần cùng chia sẻ bottleneck để đánh giá tương tác fairness."
+  },
+  {
+    "id": "403bd09f-91d5-43b3-9b8c-c5826f83c5b1",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 4,
+    "topic": "TCP (Stream) (TH1)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Web server phục vụ chủ yếu các response ngắn (vài chục KB). Những biện pháp nào cải thiện latency tải trang rõ rệt nhất?",
+    "options": [
+      {
+        "id": "f3da386a-6b86-4c07-a908-16b729287259",
+        "label": "A",
+        "text": "Chuyển sang BBR vì sẽ tăng mạnh throughput của mọi kết nối ngắn"
+      },
+      {
+        "id": "ffd8a862-3861-4bda-b030-db4fe9317fe2",
+        "label": "B",
+        "text": "Tăng tcp_rmem tối đa lên 64 MB cho mọi kết nối"
+      },
+      {
+        "id": "84231847-2c28-4392-85ef-f96b00f1b569",
+        "label": "C",
+        "text": "Dùng initial window lớn để gửi được nhiều hơn ở RTT đầu"
+      },
+      {
+        "id": "a5507f48-31d5-4bad-99dc-cebfb44fb60b",
+        "label": "D",
+        "text": "Tái sử dụng kết nối để tránh lặp lại slow start"
+      }
+    ],
+    "correctOptionIds": [
+      "84231847-2c28-4392-85ef-f96b00f1b569",
+      "a5507f48-31d5-4bad-99dc-cebfb44fb60b"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Initial window lớn cho phép gửi nhiều dữ liệu ngay trong RTT đầu, còn keep-alive hoặc HTTP/2 tái sử dụng kết nối để tránh lặp lại handshake và khởi động slow start. Đây là các biện pháp phù hợp với response ngắn, nơi chi phí RTT ban đầu đáng kể.",
+    "keywords": [
+      "IW10",
+      "keep-alive",
+      "HTTP/2"
+    ],
+    "confusionNote": "Đổi sang BBR không bảo đảm tăng mạnh throughput cho mọi kết nối ngắn."
+  },
+  {
+    "id": "4c18ec42-d986-48d0-8b31-6152534ee1fd",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các cipher suite hợp lệ trong TLS 1.3.",
+    "options": [
+      {
+        "id": "77545946-7a92-4c33-bdac-2a5ae339ed3d",
+        "label": "A",
+        "text": "TLS_AES_128_GCM_SHA256"
+      },
+      {
+        "id": "7c7d0a97-51bb-436b-99cc-5bc3a8ef3424",
+        "label": "B",
+        "text": "TLS_RSA_WITH_AES_128_CBC_SHA"
+      },
+      {
+        "id": "bf8b40bc-74cd-4899-95f3-e883c9e70fb2",
+        "label": "C",
+        "text": "TLS_ECDHE_RSA_WITH_RC4_128_SHA"
+      },
+      {
+        "id": "ce697684-fd4e-4954-944a-82465b14c882",
+        "label": "D",
+        "text": "TLS_CHACHA20_POLY1305_SHA256"
+      }
+    ],
+    "correctOptionIds": [
+      "77545946-7a92-4c33-bdac-2a5ae339ed3d",
+      "ce697684-fd4e-4954-944a-82465b14c882"
+    ],
+    "answerStatus": "verified",
+    "explanation": "TLS 1.3 định nghĩa các suite TLS_AES_128_GCM_SHA256 và TLS_CHACHA20_POLY1305_SHA256. Các suite kiểu TLS_RSA_WITH_AES_128_CBC_SHA và ECDHE_RSA_WITH_RC4_128_SHA thuộc định dạng suite cũ, không hợp lệ trong TLS 1.3.",
+    "keywords": [
+      "TLS 1.3",
+      "cipher suite",
+      "AEAD"
+    ],
+    "confusionNote": "Tên suite TLS 1.3 không mã hóa thuật toán trao đổi khóa hay chữ ký như các suite TLS cũ."
+  },
+  {
+    "id": "a5c7de64-4795-4fc6-92c8-4bbecede5829",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các loại stream được QUIC hỗ trợ.",
+    "options": [
+      {
+        "id": "f9beabaa-5a3c-42fa-abd6-1188ffe44d9b",
+        "label": "A",
+        "text": "Bidirectional"
+      },
+      {
+        "id": "7e3b844f-b10b-4986-a87e-e956dd97b62c",
+        "label": "B",
+        "text": "Broadcast"
+      },
+      {
+        "id": "ffa37b09-fd59-4885-9ea7-18752cc7dca3",
+        "label": "C",
+        "text": "Unidirectional"
+      },
+      {
+        "id": "6f3ced24-e85c-4932-8e4e-9205763f4206",
+        "label": "D",
+        "text": "Multicast"
+      }
+    ],
+    "correctOptionIds": [
+      "f9beabaa-5a3c-42fa-abd6-1188ffe44d9b",
+      "ffa37b09-fd59-4885-9ea7-18752cc7dca3"
+    ],
+    "answerStatus": "verified",
+    "explanation": "QUIC hỗ trợ stream hai chiều, cho phép gửi và nhận trên cùng stream, cùng stream một chiều chỉ truyền theo một hướng.",
+    "keywords": [
+      "QUIC",
+      "bidirectional stream",
+      "unidirectional stream"
+    ],
+    "confusionNote": "Broadcast và multicast là kiểu phân phối dữ liệu, không phải loại stream QUIC."
+  },
+  {
+    "id": "060b92a4-7fe4-4e55-a839-256b0d0bc535",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 6,
+    "topic": "NIC & Multicast",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các lợi ích của SSM so với Any-Source Multicast (ASM).",
+    "options": [
+      {
+        "id": "7e219fba-2c8f-4240-ad64-e527314e304e",
+        "label": "A",
+        "text": "Không cần Rendezvous Point và cơ chế khám phá nguồn như MSDP"
+      },
+      {
+        "id": "c09848e8-7da0-4e4d-a2b0-1b7d7496bc9b",
+        "label": "B",
+        "text": "Receiver chỉ nhận dữ liệu từ nguồn đã chọn, hạn chế nguồn lạ"
+      },
+      {
+        "id": "2dbbca3b-d777-42e4-bab7-b2fe63fc910b",
+        "label": "C",
+        "text": "Receiver không cần biết địa chỉ nguồn trước khi join"
+      },
+      {
+        "id": "611bc461-27de-45b4-8b02-d63e11adf45e",
+        "label": "D",
+        "text": "Không cần router hỗ trợ multicast"
+      }
+    ],
+    "correctOptionIds": [
+      "7e219fba-2c8f-4240-ad64-e527314e304e",
+      "c09848e8-7da0-4e4d-a2b0-1b7d7496bc9b"
+    ],
+    "answerStatus": "verified",
+    "explanation": "SSM xác định luồng multicast theo cặp nhóm và nguồn (S,G), nên receiver chỉ nhận từ nguồn đã chọn và không cần Rendezvous Point để khám phá nguồn như ASM.",
+    "keywords": [
+      "SSM",
+      "ASM",
+      "Rendezvous Point"
+    ],
+    "confusionNote": "Trong SSM, receiver phải biết địa chỉ nguồn khi tham gia nhóm."
+  },
+  {
+    "id": "e31db385-98dd-412c-aa27-22c375553068",
+    "questionType": "multipleChoice",
+    "difficulty": "Easy",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về định dạng lệnh và phản hồi IMAP.",
+    "options": [
+      {
+        "id": "c59ada94-6680-49c1-a5ba-ff0d454874e3",
+        "label": "A",
+        "text": "Mỗi lệnh có một tag do client đặt (vd A001)"
+      },
+      {
+        "id": "bd9677a1-778a-452c-94dd-fb222694c0fa",
+        "label": "B",
+        "text": "Server không trả phản hồi nào cho lệnh thành công"
+      },
+      {
+        "id": "2dfdab12-2b47-4f58-bf77-f5aed143aec9",
+        "label": "C",
+        "text": "POP3 cũng dùng tag cho mỗi lệnh giống IMAP"
+      },
+      {
+        "id": "81952827-60c7-4320-8028-0d261378f0fb",
+        "label": "D",
+        "text": "Phản hồi untagged bắt đầu bằng ký tự '*'"
+      }
+    ],
+    "correctOptionIds": [
+      "c59ada94-6680-49c1-a5ba-ff0d454874e3",
+      "81952827-60c7-4320-8028-0d261378f0fb"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Mỗi lệnh IMAP được client gắn một tag để ghép với phản hồi hoàn tất tương ứng; phản hồi chưa gắn tag thường bắt đầu bằng dấu * và có thể báo trạng thái hoặc dữ liệu.",
+    "keywords": [
+      "IMAP",
+      "tag",
+      "untagged response"
+    ],
+    "confusionNote": "Server vẫn trả phản hồi tagged OK, NO hoặc BAD khi kết thúc lệnh."
+  },
+  {
+    "id": "01ff6a97-64d8-439c-b605-2a82da45efa7",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các mô tả đúng về RejectedExecutionHandler của ThreadPoolExecutor.",
+    "options": [
+      {
+        "id": "3d634d98-bc19-4858-9da5-aa63c9cbaed6",
+        "label": "A",
+        "text": "AbortPolicy ném RejectedExecutionException"
+      },
+      {
+        "id": "13183097-551f-4bac-a573-cdc5d2b82d09",
+        "label": "B",
+        "text": "CallerRunsPolicy chạy task trên thread gọi execute()"
+      },
+      {
+        "id": "dba03e0d-1cf4-48a9-a09e-e8efa39aac98",
+        "label": "C",
+        "text": "DiscardPolicy lưu task lại và gửi lại khi hàng đợi trống"
+      },
+      {
+        "id": "9bb1a005-8ca5-4686-be90-cfe032eba0f0",
+        "label": "D",
+        "text": "DiscardOldestPolicy tăng maximumPoolSize để nhận task mới"
+      }
+    ],
+    "correctOptionIds": [
+      "3d634d98-bc19-4858-9da5-aa63c9cbaed6",
+      "13183097-551f-4bac-a573-cdc5d2b82d09"
+    ],
+    "answerStatus": "verified",
+    "explanation": "AbortPolicy ném RejectedExecutionException khi executor không thể nhận task. CallerRunsPolicy chạy task trên thread gọi execute(), làm chậm bên gửi task và có thể tạo backpressure.",
+    "keywords": [
+      "ThreadPoolExecutor",
+      "AbortPolicy",
+      "CallerRunsPolicy"
+    ],
+    "confusionNote": "DiscardPolicy loại bỏ task; DiscardOldestPolicy loại task cũ nhất trong hàng đợi, không tự tăng pool size."
+  },
+  {
+    "id": "374093af-967a-4162-ac23-bd2d27116978",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các mô tả đúng về hành vi của BlockingQueue khi hàng đợi đầy hoặc rỗng.",
+    "options": [
+      {
+        "id": "17c3a5ab-dd99-458e-a801-183b11fce0e6",
+        "label": "A",
+        "text": "offer(e) trả về false nếu hàng đợi có giới hạn đã đầy"
+      },
+      {
+        "id": "ea33c4b1-8bc4-4963-938c-59eab3b88100",
+        "label": "B",
+        "text": "add(e) chặn thread cho đến khi có chỗ trống"
+      },
+      {
+        "id": "a179b8d9-8bc9-48a2-ad4f-3517206d4567",
+        "label": "C",
+        "text": "remove() chặn thread khi hàng đợi rỗng"
+      },
+      {
+        "id": "56165231-2b61-4f04-ad94-87b586daae36",
+        "label": "D",
+        "text": "put(e) chặn thread cho đến khi có chỗ trống"
+      }
+    ],
+    "correctOptionIds": [
+      "17c3a5ab-dd99-458e-a801-183b11fce0e6",
+      "56165231-2b61-4f04-ad94-87b586daae36"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Trong Java BlockingQueue có giới hạn, offer(e) trả về false ngay nếu hàng đợi đầy, còn put(e) chặn thread cho đến khi có chỗ trống. add(e) ném IllegalStateException khi đầy và remove() ném NoSuchElementException khi rỗng.",
+    "keywords": [
+      "BlockingQueue",
+      "offer",
+      "put",
+      "Java"
+    ],
+    "confusionNote": "Các phương thức có chặn là put(e) và take(); add()/remove() ném ngoại lệ ngay khi không thực hiện được."
+  },
+  {
+    "id": "12a73ef3-5ff2-4e38-b3ad-d50cb7a78f93",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng khi so sánh QUIC với TCP + TLS.",
+    "options": [
+      {
+        "id": "e732b4a5-9d32-4d5b-be91-7800d1bb2afd",
+        "label": "A",
+        "text": "QUIC thường được hiện thực ở user space nên cập nhật nhanh hơn TCP trong kernel"
+      },
+      {
+        "id": "7680487d-800c-49c4-be56-8e478ebf9c5a",
+        "label": "B",
+        "text": "QUIC dùng sequence number theo byte cho toàn kết nối giống TCP"
+      },
+      {
+        "id": "774ccf4f-1eb9-4354-a349-01cb13cb9c4d",
+        "label": "C",
+        "text": "QUIC không có cơ chế kiểm soát nghẽn"
+      },
+      {
+        "id": "eb0a98a9-322d-4fa9-8dd2-0e1b3e1f0c3f",
+        "label": "D",
+        "text": "Kết nối QUIC mới gộp handshake transport và mật mã trong 1 RTT"
+      }
+    ],
+    "correctOptionIds": [
+      "e732b4a5-9d32-4d5b-be91-7800d1bb2afd",
+      "eb0a98a9-322d-4fa9-8dd2-0e1b3e1f0c3f"
+    ],
+    "answerStatus": "verified",
+    "explanation": "QUIC thường chạy ở user space nên có thể được cập nhật độc lập với TCP trong kernel. Một kết nối QUIC mới thường kết hợp bắt tay transport và TLS để hoàn tất trong 1 RTT; QUIC vẫn có kiểm soát nghẽn và dùng packet number, không dùng sequence number theo byte như TCP.",
+    "keywords": [
+      "QUIC",
+      "TLS",
+      "handshake",
+      "user space"
+    ],
+    "confusionNote": "QUIC vẫn kiểm soát nghẽn; packet number của nó không phải sequence number theo byte của TCP."
+  },
+  {
+    "id": "16a2501d-ff70-414e-beb8-384d826bb2a4",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về TLS record layer.",
+    "options": [
+      {
+        "id": "612f3282-1d61-478b-b3e2-7cf6363977dd",
+        "label": "A",
+        "text": "Mỗi record chứa tối đa 64 KB plaintext"
+      },
+      {
+        "id": "a1e99cb6-0ac2-478d-9b1a-7c3d72dac3f6",
+        "label": "B",
+        "text": "Mỗi record có sequence number ngầm định dùng để tạo nonce, chống replay và đảo thứ tự"
+      },
+      {
+        "id": "51f39aea-9de4-4f27-8a0f-8728c7d3e4a7",
+        "label": "C",
+        "text": "Record TLS 1.3 để lộ content type thật trong header"
+      },
+      {
+        "id": "7bf44a17-81b3-4e0d-b482-2bd1dbb5733a",
+        "label": "D",
+        "text": "Plaintext tối đa 2^14 byte (16 KB) mỗi record"
+      }
+    ],
+    "correctOptionIds": [
+      "a1e99cb6-0ac2-478d-9b1a-7c3d72dac3f6",
+      "7bf44a17-81b3-4e0d-b482-2bd1dbb5733a"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Mỗi chiều truyền có sequence number tăng dần, không gửi trên đường truyền mà dùng để tạo nonce, nên record bị phát lại hoặc đảo thứ tự sẽ không qua được bước xác thực. Plaintext mỗi record tối đa 2^14 byte (16 KB), không phải 64 KB; TLS 1.3 giấu content type thật trong phần mã hóa và header luôn ghi application_data.",
+    "keywords": [
+      "TLS record",
+      "sequence number",
+      "nonce"
+    ],
+    "confusionNote": "Trường length của record dài 2 byte nhưng giới hạn plaintext vẫn là 16 KB, không phải 64 KB."
+  },
+  {
+    "id": "71c62902-251c-495f-b8b6-7b610b9cbd0e",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về cơ chế chống khuếch đại (anti-amplification) của QUIC.",
+    "options": [
+      {
+        "id": "d22ecda0-2135-4141-ad74-c7639a09fb0b",
+        "label": "A",
+        "text": "Server được gửi không giới hạn dữ liệu trước khi xác thực địa chỉ client"
+      },
+      {
+        "id": "5bb0a5a4-577b-40ec-8bbf-361a46bb0066",
+        "label": "B",
+        "text": "Trước khi xác thực địa chỉ, server gửi tối đa 3 lần số byte đã nhận"
+      },
+      {
+        "id": "ddd4e712-e21a-49f4-a2f7-c37ac9f0c381",
+        "label": "C",
+        "text": "Cơ chế này chỉ áp dụng cho IPv6 vì IPv4 đã có NAT bảo vệ"
+      },
+      {
+        "id": "a13b4499-892d-4b60-9923-c6c20672678b",
+        "label": "D",
+        "text": "Datagram chứa gói Initial của client phải dài ít nhất 1200 byte"
+      }
+    ],
+    "correctOptionIds": [
+      "5bb0a5a4-577b-40ec-8bbf-361a46bb0066",
+      "a13b4499-892d-4b60-9923-c6c20672678b"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Trước khi xác thực địa chỉ client, QUIC giới hạn dữ liệu server gửi ở mức tối đa ba lần số byte đã nhận để giảm khuếch đại lưu lượng. Client phải padding gói Initial sao cho datagram chứa nó đạt ít nhất 1200 byte.",
+    "keywords": [
+      "QUIC",
+      "anti-amplification",
+      "Initial",
+      "padding"
+    ],
+    "confusionNote": "Giới hạn ba lần áp dụng trước xác thực địa chỉ và không chỉ riêng IPv6."
+  },
+  {
+    "id": "14a920d1-4ea9-4b78-ada1-1b8379934c94",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về mutual TLS (mTLS).",
+    "options": [
+      {
+        "id": "58be00d1-2d14-4c03-b80f-1816a297fad6",
+        "label": "A",
+        "text": "Chỉ server cần certificate, client xác thực bằng mật khẩu trong handshake"
+      },
+      {
+        "id": "83a4f184-5c69-4089-84b7-24d6902acc4c",
+        "label": "B",
+        "text": "Server yêu cầu certificate từ client, vd setNeedClientAuth(true)"
+      },
+      {
+        "id": "580b5029-b1d4-44c6-8ea7-de9cfdf52cac",
+        "label": "C",
+        "text": "mTLS loại bỏ nhu cầu truststore ở phía server"
+      },
+      {
+        "id": "6851502e-3644-49d0-bfdc-616c8075b875",
+        "label": "D",
+        "text": "Client cần keystore chứa private key và certificate của chính nó"
+      }
+    ],
+    "correctOptionIds": [
+      "83a4f184-5c69-4089-84b7-24d6902acc4c",
+      "6851502e-3644-49d0-bfdc-616c8075b875"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Trong mTLS, server yêu cầu client chình certificate và xác thực certificate đó theo truststore; ứng dụng Java có thể bật yêu cầu bằng setNeedClientAuth(true). Client cần keystore chứa private key và certificate của mình để chứng minh danh tính.",
+    "keywords": [
+      "mTLS",
+      "certificate",
+      "keystore",
+      "truststore"
+    ],
+    "confusionNote": "Keystore giữ danh tính và khóa riêng của client; truststore chứa CA hoặc certificate được tin cậy."
+  },
+  {
+    "id": "5af6fda0-d697-490f-9dd9-d061c4090cd0",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về port SMTP.",
+    "options": [
+      {
+        "id": "067444d0-240b-43dc-a94f-c98dc93e9d9a",
+        "label": "A",
+        "text": "Port 25 là lựa chọn khuyến nghị cho client người dùng gửi thư và hiếm khi bị nhà mạng chặn"
+      },
+      {
+        "id": "283a8548-4647-4b2d-b450-69869a02eaca",
+        "label": "B",
+        "text": "Port 465 dùng TLS ngầm định (implicit TLS) ngay khi kết nối"
+      },
+      {
+        "id": "1298b43c-a5e9-4979-9777-eabce0183bf7",
+        "label": "C",
+        "text": "Port 587 mã hóa ngay từ byte đầu tiên, không dùng STARTTLS"
+      },
+      {
+        "id": "9cd8e128-92c9-43e6-a735-24202bf9893d",
+        "label": "D",
+        "text": "Port 587 dùng cho submission và thường yêu cầu AUTH"
+      }
+    ],
+    "correctOptionIds": [
+      "283a8548-4647-4b2d-b450-69869a02eaca",
+      "9cd8e128-92c9-43e6-a735-24202bf9893d"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Port 465 dùng TLS ngầm định, tức bắt tay TLS ngay khi kết nối. Port 587 dành cho client gửi thư (submission), thường yêu cầu AUTH và bắt đầu ở dạng rõ rồi nâng cấp bằng STARTTLS; port 25 chủ yếu dùng giữa các mail server và hay bị nhà mạng chặn với người dùng cuối.",
+    "keywords": [
+      "SMTP",
+      "port 465",
+      "implicit TLS"
+    ],
+    "confusionNote": "Port 587 thường dùng STARTTLS, không phải TLS ngầm định."
+  },
+  {
+    "id": "e420d0dc-3796-4c98-8cf5-37fc312a3b06",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về rủi ro và giới hạn của 0-RTT.",
+    "options": [
+      {
+        "id": "1ce4abce-9f33-4a4f-be6e-cbadd4960f85",
+        "label": "A",
+        "text": "0-RTT dùng được cho lần kết nối đầu tiên tới server chưa từng biết"
+      },
+      {
+        "id": "8a140106-00ec-45cf-820d-f3290a065b44",
+        "label": "B",
+        "text": "0-RTT được bảo vệ hoàn toàn khỏi replay ở tầng transport"
+      },
+      {
+        "id": "618759f4-28d8-4959-9c65-649439896615",
+        "label": "C",
+        "text": "Dữ liệu 0-RTT có thể bị replay nên chỉ nên dùng cho request idempotent"
+      },
+      {
+        "id": "6c2e8113-750c-4ba0-a210-a245188fe7de",
+        "label": "D",
+        "text": "Server có thể từ chối 0-RTT, khi đó client phải gửi lại dữ liệu sau handshake"
+      }
+    ],
+    "correctOptionIds": [
+      "618759f4-28d8-4959-9c65-649439896615",
+      "6c2e8113-750c-4ba0-a210-a245188fe7de"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Dữ liệu 0-RTT được gửi trước khi handshake hoàn tất nên kẻ tấn công có thể bắt và phát lại, vì vậy chỉ nên dùng cho request idempotent. Server có quyền từ chối 0-RTT, khi đó client phải gửi lại dữ liệu sau handshake. A sai vì 0-RTT cần thông tin phiên (PSK/session ticket) từ lần kết nối trước; B sai vì tầng transport không chống replay hoàn toàn.",
+    "keywords": [
+      "QUIC",
+      "0-RTT",
+      "replay"
+    ],
+    "confusionNote": "Mã hóa dữ liệu 0-RTT không tự loại bỏ rủi ro replay."
+  },
+  {
+    "id": "d343e8cf-44aa-4a2f-a0cc-24c7375a4cd2",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về xóa thư trong IMAP.",
+    "options": [
+      {
+        "id": "7a65c852-6b63-41e5-ab2a-ca908060f44b",
+        "label": "A",
+        "text": "UID EXPUNGE xóa thư có cờ \\Deleted thuộc tập UID đã nêu"
+      },
+      {
+        "id": "1b62226b-400a-4a0b-8eb3-fe3f3ad84687",
+        "label": "B",
+        "text": "STORE +FLAGS (\\Deleted) xóa thư vĩnh viễn ngay lập tức"
+      },
+      {
+        "id": "ec6d0cd8-a5cb-4e43-aa4f-3781dc3a9d16",
+        "label": "C",
+        "text": "EXPUNGE xóa hẳn các thư có cờ \\Deleted trong mailbox"
+      },
+      {
+        "id": "aaecdadf-b845-4bcf-9f4c-c16b2562b665",
+        "label": "D",
+        "text": "IMAP dùng lệnh DELE để xóa thư giống như POP3"
+      }
+    ],
+    "correctOptionIds": [
+      "7a65c852-6b63-41e5-ab2a-ca908060f44b",
+      "ec6d0cd8-a5cb-4e43-aa4f-3781dc3a9d16"
+    ],
+    "answerStatus": "verified",
+    "explanation": "STORE gắn cờ \\Deleted chỉ đánh dấu thư; xóa vĩnh viễn xảy ra khi EXPUNGE hoặc CLOSE. UID EXPUNGE với UIDPLUS giới hạn việc xóa các thư đã đánh dấu và có UID được chỉ định.",
+    "keywords": [
+      "IMAP",
+      "UID EXPUNGE",
+      "\\Deleted",
+      "EXPUNGE"
+    ],
+    "confusionNote": "\\Deleted là cờ đánh dấu, không tự xóa thư vĩnh viễn ngay lập tức."
+  },
+  {
+    "id": "6a4d962c-eded-43d7-8ce7-542d002feb8b",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 6,
+    "topic": "NIC & Multicast",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các điểm khác biệt đúng của IGMPv3 so với IGMPv2.",
+    "options": [
+      {
+        "id": "06b301cc-ec56-47eb-8234-6d6d21b6190e",
+        "label": "A",
+        "text": "IGMPv3 loại bỏ hoàn toàn General Query"
+      },
+      {
+        "id": "3ef07572-1afb-4c21-98d1-f270795dd0ca",
+        "label": "B",
+        "text": "IGMPv3 hỗ trợ lọc nguồn theo chế độ INCLUDE/EXCLUDE"
+      },
+      {
+        "id": "a6fcff6d-5600-404b-be7b-4e8e307b9d82",
+        "label": "C",
+        "text": "IGMPv3 vẫn dùng report suppression như IGMPv2"
+      },
+      {
+        "id": "c7633955-6105-46ae-9d41-8b251beea151",
+        "label": "D",
+        "text": "Report IGMPv3 được gửi tới địa chỉ 224.0.0.22"
+      }
+    ],
+    "correctOptionIds": [
+      "3ef07572-1afb-4c21-98d1-f270795dd0ca",
+      "c7633955-6105-46ae-9d41-8b251beea151"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Khác với IGMPv2, IGMPv3 bổ sung lọc nguồn theo chế độ INCLUDE/EXCLUDE (hỗ trợ SSM) và gửi mọi bản tin Membership Report tới địa chỉ multicast chung 224.0.0.22. IGMPv3 vẫn giữ General Query và loại bỏ cơ chế report suppression.",
+    "keywords": [
+      "IGMPv3",
+      "224.0.0.22",
+      "INCLUDE/EXCLUDE",
+      "SSM"
+    ],
+    "confusionNote": "IGMPv3 bỏ report suppression của IGMPv2 để router nắm chính xác trạng thái từng host."
+  },
+  {
+    "id": "a192eed4-d1f8-448f-b0ee-80c04e23e726",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các điểm khác biệt đúng của handshake TLS 1.3 so với TLS 1.2.",
+    "options": [
+      {
+        "id": "3be3470c-f6df-43f7-ade2-30935b602f60",
+        "label": "A",
+        "text": "Phần lớn handshake sau ServerHello (kể cả Certificate) được mã hóa"
+      },
+      {
+        "id": "0d251ac2-38bb-4b16-8273-4f4417493e16",
+        "label": "B",
+        "text": "Vẫn hỗ trợ trao đổi khóa RSA tĩnh"
+      },
+      {
+        "id": "5bc10175-ac49-420e-bc34-e00e19599e34",
+        "label": "C",
+        "text": "Phiên bản được thỏa thuận qua extension supported_versions"
+      },
+      {
+        "id": "4276e887-73db-49cb-9889-138ca4079cd0",
+        "label": "D",
+        "text": "Bắt buộc ChangeCipherSpec để chuyển sang trạng thái mã hóa"
+      }
+    ],
+    "correctOptionIds": [
+      "3be3470c-f6df-43f7-ade2-30935b602f60",
+      "5bc10175-ac49-420e-bc34-e00e19599e34"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Trong TLS 1.3, các thông điệp handshake sau ServerHello như Certificate được mã hóa; phiên bản được thương lượng bằng extension supported_versions. TLS 1.3 loại bỏ trao đổi khóa RSA tĩnh và ChangeCipherSpec không bắt buộc để chuyển sang mã hóa.",
+    "keywords": [
+      "TLS 1.3",
+      "ServerHello",
+      "supported_versions"
+    ],
+    "confusionNote": "ChangeCipherSpec có thể xuất hiện để tương thích nhưng không bắt buộc trong TLS 1.3."
+  },
+  {
+    "id": "8e375c9b-d2d4-4404-a5f1-64b82e075be2",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Header Subject chứa tiếng Việt có dấu. Chọn các cách biểu diễn đúng theo chuẩn MIME.",
+    "options": [
+      {
+        "id": "05a69dcd-a96e-4df8-89b5-b950aec25ffe",
+        "label": "A",
+        "text": "Encoded-word dạng =?UTF-8?B?...?= (base64)"
+      },
+      {
+        "id": "2b7516f2-31af-4b61-8d00-f8f0e9e20eae",
+        "label": "B",
+        "text": "Encoded-word dạng =?UTF-8?Q?...?= (quoted-printable)"
+      },
+      {
+        "id": "bdaee35c-f7a5-44ed-ad2f-12fadac107d6",
+        "label": "C",
+        "text": "Gửi UTF-8 thô luôn an toàn với mọi server, không cần extension SMTPUTF8"
+      },
+      {
+        "id": "7b15fb28-ad00-44f8-82d4-078482129b32",
+        "label": "D",
+        "text": "Mã base64 toàn bộ dòng, kể cả tên trường Subject:"
+      }
+    ],
+    "correctOptionIds": [
+      "05a69dcd-a96e-4df8-89b5-b950aec25ffe",
+      "2b7516f2-31af-4b61-8d00-f8f0e9e20eae"
+    ],
+    "answerStatus": "verified",
+    "explanation": "MIME biểu diễn ký tự ngoài ASCII trong header bằng encoded-word dạng =?charset?mã hóa?nội dung?=, trong đó B là base64 và Q là biến thể của quoted-printable. Chỉ phần giá trị được mã hóa, tên trường Subject: phải giữ nguyên; gửi UTF-8 thô chỉ hợp lệ khi các server trên đường đi hỗ trợ SMTPUTF8.",
+    "keywords": [
+      "MIME",
+      "encoded-word",
+      "UTF-8"
+    ],
+    "confusionNote": "Khi có SMTPUTF8, header được phép chứa UTF-8 trực tiếp; nếu không có, phải dùng encoded-word."
+  },
+  {
+    "id": "e9cbb91a-99ec-4c5c-9efb-88c8be4ceb3a",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 9,
+    "topic": "Webservice (SOAP)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những phát biểu nào sau đây đúng về WS-Addressing?",
+    "options": [
+      {
+        "id": "40ea16b1-17fb-4c4c-bbff-5fae0c57f473",
+        "label": "A",
+        "text": "Chỉ có thể sử dụng khi giao tiếp hoàn toàn đồng bộ và không hỗ trợ bất đồng bộ"
+      },
+      {
+        "id": "dc8d891c-64ab-4996-a97f-27b06bddfeab",
+        "label": "B",
+        "text": "Cung cấp Endpoint Reference (EPR) để định danh một endpoint"
+      },
+      {
+        "id": "f116f10e-d3b8-40a5-b6fb-efcd21ce9ac7",
+        "label": "C",
+        "text": "Thay thế hoàn toàn vai trò xác thực và mã hóa của WS-Security"
+      },
+      {
+        "id": "1e405ca1-e3c2-4749-a1ee-b2a7401bbfae",
+        "label": "D",
+        "text": "Hữu ích khi giao tiếp bất đồng bộ nhờ mang sẵn thông tin định tuyến"
+      }
+    ],
+    "correctOptionIds": [
+      "dc8d891c-64ab-4996-a97f-27b06bddfeab",
+      "1e405ca1-e3c2-4749-a1ee-b2a7401bbfae"
+    ],
+    "answerStatus": "verified",
+    "explanation": "WS-Addressing cung cấp Endpoint Reference (EPR) để định danh một endpoint (B). Các trường như To, ReplyTo và MessageID nằm ngay trong SOAP Header nên thông điệp mang sẵn thông tin định tuyến, giúp gửi và ghép cặp phản hồi bất đồng bộ (D). A sai vì chuẩn này hỗ trợ cả bất đồng bộ; C sai vì nó không xác thực hay mã hóa.",
+    "keywords": [
+      "WS-Addressing",
+      "EPR",
+      "SOAP"
+    ],
+    "confusionNote": "WS-Addressing dùng được cho cả giao tiếp đồng bộ và bất đồng bộ; muốn ký hoặc mã hóa thông điệp vẫn cần WS-Security."
+  },
+  {
+    "id": "d64f3c1a-9f0b-4f6d-9c09-5d10e1c2f010",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 8,
+    "topic": "RMI - Java (TH3)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những phát biểu nào sau đây đúng về dynamic class loading trong RMI?",
+    "options": [
+      {
+        "id": "5df98714-be81-4466-bb0a-8cf55a3b6fe7",
+        "label": "A",
+        "text": "RMIClassLoader chịu trách nhiệm tải bytecode từ codebase khi cần"
+      },
+      {
+        "id": "bbe3baa3-730a-4ce5-9b64-4f9e7fec373b",
+        "label": "B",
+        "text": "Codebase chỉ hoạt động khi ứng dụng chạy trong cùng một JVM duy nhất, không cần mạng"
+      },
+      {
+        "id": "6f555053-b22e-451a-b47d-ccd60d68f2a2",
+        "label": "C",
+        "text": "Dynamic class loading luôn an toàn tuyệt đối vì Java tự động kiểm tra mọi mã nguồn"
+      },
+      {
+        "id": "ca57d0d6-b059-423c-86dd-92e165c08441",
+        "label": "D",
+        "text": "Nếu không kiểm soát cẩn thận, dynamic class loading có thể trở thành vector tấn công"
+      }
+    ],
+    "correctOptionIds": [
+      "5df98714-be81-4466-bb0a-8cf55a3b6fe7",
+      "ca57d0d6-b059-423c-86dd-92e165c08441"
+    ],
+    "answerStatus": "verified",
+    "explanation": "RMIClassLoader có thể nạp lớp từ codebase khi cần giải tuần tự các kiểu chưa có sẵn cục bộ. Nạp bytecode từ xa cần được kiểm soát vì mã độc hoặc nguồn không đáng tin có thể tạo rủi ro bảo mật.",
+    "keywords": [
+      "RMIClassLoader",
+      "Codebase",
+      "Nạp lớp động"
+    ],
+    "confusionNote": "Java không đảm bảo an toàn tuyệt đối cho bytecode được nạp từ xa."
+  },
+  {
+    "id": "dd8fd0cd-b622-4d2e-ab4d-a0e16aafbbbe",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 8,
+    "topic": "RMI - Java (TH3)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những đặc điểm nào sau đây là điểm khác biệt cốt lõi giữa RMI và REST API?",
+    "options": [
+      {
+        "id": "3a4fec27-5dc6-4bf9-80f3-c406a6a705ac",
+        "label": "A",
+        "text": "RMI và REST hoàn toàn giống nhau về mô hình dữ liệu và giao thức truyền tải"
+      },
+      {
+        "id": "94cf5d5b-2b57-4221-8d2f-79f0fa420f4d",
+        "label": "B",
+        "text": "RMI mang tính hướng đối tượng, cho phép gọi trực tiếp phương thức trên đối tượng từ xa"
+      },
+      {
+        "id": "c786b119-025d-448f-8bea-9ff5a734de9e",
+        "label": "C",
+        "text": "REST bắt buộc phải sử dụng cùng cơ chế serialization nhị phân như RMI"
+      },
+      {
+        "id": "5a7d9651-a596-4ef3-961a-b8d8798faf45",
+        "label": "D",
+        "text": "REST không có khái niệm tương đương với Remote interface bắt buộc như RMI"
+      }
+    ],
+    "correctOptionIds": [
+      "5a7d9651-a596-4ef3-961a-b8d8798faf45",
+      "94cf5d5b-2b57-4221-8d2f-79f0fa420f4d"
+    ],
+    "answerStatus": "verified",
+    "explanation": "RMI cho client gọi phương thức trên đối tượng từ xa thông qua Remote interface dùng chung (B). REST xoay quanh tài nguyên, định danh bằng URI và thao tác bằng phương thức HTTP, nên không bắt buộc có interface kiểu này (A). C và D sai vì REST thường dùng JSON hoặc XML qua HTTP, khác với Java serialization qua JRMP của RMI.",
+    "keywords": [],
+    "confusionNote": "REST vẫn có thể mô tả hợp đồng bằng OpenAPI, nhưng đó là tùy chọn, không bắt buộc như Remote interface."
+  },
+  {
+    "id": "af348671-7c01-40dc-941b-ea3e20891c69",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 9,
+    "topic": "Webservice (SOAP)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những đặc điểm nào sau đây đúng khi so sánh SOAP với REST ở mức khái niệm cơ bản?",
+    "options": [
+      {
+        "id": "334bb6ac-614c-4edf-b422-8a81f21ce145",
+        "label": "A",
+        "text": "REST luôn nhanh hơn SOAP trong mọi tình huống không có ngoại lệ"
+      },
+      {
+        "id": "a2f1fac9-a94d-4159-a3d3-e9ea055607d4",
+        "label": "B",
+        "text": "SOAP là một giao thức có chuẩn nghiêm ngặt hơn REST về cấu trúc thông điệp"
+      },
+      {
+        "id": "d2d23551-bef2-4856-81a0-f423d3992f0c",
+        "label": "C",
+        "text": "SOAP chỉ có thể chạy trên giao thức HTTP mà không có giao thức nào khác"
+      },
+      {
+        "id": "5e4c891f-a81b-4ae7-a7c8-f1f0371ec226",
+        "label": "D",
+        "text": "SOAP hỗ trợ SOAP Fault chuẩn hóa để xử lý lỗi, còn REST thường dùng HTTP status code"
+      }
+    ],
+    "correctOptionIds": [
+      "a2f1fac9-a94d-4159-a3d3-e9ea055607d4",
+      "5e4c891f-a81b-4ae7-a7c8-f1f0371ec226"
+    ],
+    "answerStatus": "verified",
+    "explanation": "SOAP quy định cấu trúc thông điệp và định dạng Fault chuẩn hóa; REST là phong cách kiến trúc thường dựa vào mã trạng thái HTTP để biểu diễn kết quả. SOAP có thể dùng các giao thức truyền tải khác ngoài HTTP.",
+    "keywords": [
+      "SOAP",
+      "REST",
+      "SOAP Fault"
+    ],
+    "confusionNote": "Không thể khẳng định REST luôn nhanh hơn SOAP trong mọi tình huống."
+  },
+  {
+    "id": "622c230c-b1f2-4ded-8c48-8c4f905a5c27",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 3,
+    "topic": "Đa luồng (Thread)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Producer-consumer dùng ArrayBlockingQueue(1000) trong Java. Chọn các phát biểu đúng.",
+    "options": [
+      {
+        "id": "3644225b-29fa-4926-a3d0-869eb173bf78",
+        "label": "A",
+        "text": "offer() khi hàng đợi đầy sẽ chặn producer lại"
+      },
+      {
+        "id": "7c177f07-1819-4976-9037-526a07a9b257",
+        "label": "B",
+        "text": "put() khi hàng đợi đầy sẽ chặn producer lại"
+      },
+      {
+        "id": "2c980ce4-cc4e-443f-aec4-dd8799b625c2",
+        "label": "C",
+        "text": "LinkedBlockingQueue() mặc định giới hạn 1000 phần tử"
+      },
+      {
+        "id": "cd3848c2-e87c-40e4-a0be-f304feff6fb9",
+        "label": "D",
+        "text": "offer(e, timeout, unit) chờ có thời hạn khi hàng đợi đầy"
+      }
+    ],
+    "correctOptionIds": [
+      "7c177f07-1819-4976-9037-526a07a9b257",
+      "cd3848c2-e87c-40e4-a0be-f304feff6fb9"
+    ],
+    "answerStatus": "verified",
+    "explanation": "put() chặn khi ArrayBlockingQueue đầy, tạo backpressure bằng cách làm producer chờ. offer(e, timeout) chờ tối đa thời hạn chỉ định rồi trả kết quả để ứng dụng quyết định cách xử lý tiếp.",
+    "keywords": [
+      "ArrayBlockingQueue",
+      "put",
+      "Backpressure"
+    ],
+    "confusionNote": "offer(e) không kèm timeout trả về false ngay khi hàng đợi đầy, không chặn producer. LinkedBlockingQueue() không chỉ định dung lượng có giới hạn Integer.MAX_VALUE, gần như không giới hạn."
+  },
+  {
+    "id": "9c23e96a-53fe-46cb-a58b-f3baed532009",
+    "questionType": "multipleChoice",
+    "difficulty": "Medium",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Thiết kế môi trường benchmark QUIC vs TCP. Chọn các thực hành đúng.",
+    "options": [
+      {
+        "id": "c1ef9ec4-edc9-47c5-8bea-98ac5e517875",
+        "label": "A",
+        "text": "Chỉ cần đo trên localhost là đủ đại diện cho mạng thật"
+      },
+      {
+        "id": "df6ebb7b-3076-432f-9fee-753a0df65055",
+        "label": "B",
+        "text": "Dùng tc netem thêm delay, loss, jitter để mô phỏng WAN/mobile"
+      },
+      {
+        "id": "e7a9c09e-add6-4741-8038-887953fc367c",
+        "label": "C",
+        "text": "Tắt congestion control của TCP để so sánh được công bằng"
+      },
+      {
+        "id": "d233aaf7-ee42-484e-b129-022d41ec190c",
+        "label": "D",
+        "text": "Đo cả thời gian kết nối, TTFB và tải nhiều tài nguyên"
+      }
+    ],
+    "correctOptionIds": [
+      "df6ebb7b-3076-432f-9fee-753a0df65055",
+      "d233aaf7-ee42-484e-b129-022d41ec190c"
+    ],
+    "answerStatus": "verified",
+    "explanation": "tc netem thêm delay, loss và jitter để tái tạo điều kiện WAN/mobile, nơi khác biệt giữa QUIC và TCP mới bộc lộ. Cần đo cả thời gian kết nối, TTFB và thời gian tải nhiều tài nguyên vì lợi ích của QUIC nằm ở handshake và stream độc lập. Localhost gần như không có RTT hay mất gói, còn tắt congestion control của TCP làm phép so sánh mất công bằng.",
+    "keywords": [
+      "QUIC",
+      "TCP",
+      "tc netem",
+      "TTFB"
+    ],
+    "confusionNote": "Benchmark localhost không đại diện cho mạng có RTT và mất gói thực tế."
+  },
+  {
+    "id": "93f9e543-0b86-44e4-8120-5c698cc4956f",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Chọn các phát biểu đúng về session ticket và forward secrecy.",
+    "options": [
+      {
+        "id": "6efbb4d4-b887-4ecc-8bad-b40cb339e9dc",
+        "label": "A",
+        "text": "Session ticket không bao giờ ảnh hưởng tới forward secrecy"
+      },
+      {
+        "id": "81f91420-4cab-412d-82b8-1e26bb4f341c",
+        "label": "B",
+        "text": "Dùng một khóa mã hóa ticket cố định trong nhiều tháng là thực hành tốt"
+      },
+      {
+        "id": "40b1457a-9004-43da-9531-a9cc5d8ea9ad",
+        "label": "C",
+        "text": "Lộ khóa mã hóa ticket có thể giúp giải mã các phiên resumption chỉ dùng PSK (không DHE)"
+      },
+      {
+        "id": "6efaa90a-56e5-4b2f-8daa-c3a334ef0f27",
+        "label": "D",
+        "text": "Nên xoay vòng khóa ticket thường xuyên và ưu tiên chế độ psk_dhe_ke"
+      }
+    ],
+    "correctOptionIds": [
+      "40b1457a-9004-43da-9531-a9cc5d8ea9ad",
+      "6efaa90a-56e5-4b2f-8daa-c3a334ef0f27"
+    ],
+    "answerStatus": "inferred",
+    "explanation": "Ticket chứa hoặc trỏ tới PSK, nên lộ khóa mã hóa ticket có thể làm lộ các phiên resumption chỉ dùng PSK, không có DHE (C). Vì vậy cần xoay vòng khóa ticket thường xuyên và ưu tiên psk_dhe_ke, chế độ kết hợp PSK với trao đổi (EC)DHE mới để giữ forward secrecy (D). A và B sai vì ticket có ảnh hưởng tới forward secrecy, và khóa cố định nhiều tháng kéo dài khoảng dữ liệu bị lộ.",
+    "keywords": [
+      "session ticket",
+      "PSK",
+      "forward secrecy"
+    ],
+    "confusionNote": "Resumption có DHE cung cấp tính bí mật chuyển tiếp khác với PSK thuần."
+  },
+  {
+    "id": "40f5046a-bce7-47e1-98ce-6307b80138c1",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Client mới gọi tới server cũ và nhận alert handshake_failure. Chọn các nguyên nhân khả dĩ.",
+    "options": [
+      {
+        "id": "3ef8b55e-cb6a-4706-8e39-490191704a69",
+        "label": "A",
+        "text": "Không có cipher suite chung giữa client và server"
+      },
+      {
+        "id": "13bb2723-c2ca-4b17-891a-d8290db4d1c6",
+        "label": "B",
+        "text": "Client gửi quá nhiều extension nên server không đọc được ClientHello"
+      },
+      {
+        "id": "da34df55-755f-4fd4-90b2-3ba097cc69c0",
+        "label": "C",
+        "text": "TCP receive window của server quá nhỏ"
+      },
+      {
+        "id": "97b02107-a977-40ee-9f14-518342118647",
+        "label": "D",
+        "text": "Không có phiên bản giao thức chung, vd client chỉ bật TLS 1.3 còn server chỉ hỗ trợ TLS 1.0/1.1"
+      }
+    ],
+    "correctOptionIds": [
+      "3ef8b55e-cb6a-4706-8e39-490191704a69",
+      "97b02107-a977-40ee-9f14-518342118647"
+    ],
+    "answerStatus": "verified",
+    "explanation": "TLS handshake có thể thất bại khi hai bên không có cipher suite chung hoặc không thỏa thuận được phiên bản giao thức. TCP receive window nhỏ ảnh hưởng truyền dữ liệu, nhưng không phải nguyên nhân điển hình của alert handshake_failure.",
+    "keywords": [
+      "TLS handshake",
+      "cipher suite",
+      "phiên bản TLS"
+    ],
+    "confusionNote": "Lỗi handshake khác với tắc nghẽn hay cửa sổ nhận TCP nhỏ."
+  },
+  {
+    "id": "993d009c-ed16-4012-be53-47550294e0f6",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Hiện thực bộ đọc nội dung DATA phía server. Chọn các quyết định đúng.",
+    "options": [
+      {
+        "id": "93443f41-ca83-4fc5-9781-8ef4d9dd9e9e",
+        "label": "A",
+        "text": "Kết thúc khi gặp dòng chỉ chứa '.' và bỏ dấu chấm thừa ở các dòng đã dot-stuff"
+      },
+      {
+        "id": "672d3881-3b07-46ae-b1fe-deebb8ae5076",
+        "label": "B",
+        "text": "Kết thúc ngay khi gặp ký tự '.' ở bất kỳ vị trí nào"
+      },
+      {
+        "id": "9d906ab7-e16d-4efa-b1fe-a9ebadd06893",
+        "label": "C",
+        "text": "Giới hạn kích thước thư (extension SIZE) để tránh cạn bộ nhớ"
+      },
+      {
+        "id": "0869a528-b5c7-4cb6-a5a6-f646500c71bf",
+        "label": "D",
+        "text": "Chấp nhận chuỗi LF.LF (không có CR) làm dấu kết thúc cho linh hoạt"
+      }
+    ],
+    "correctOptionIds": [
+      "93443f41-ca83-4fc5-9781-8ef4d9dd9e9e",
+      "9d906ab7-e16d-4efa-b1fe-a9ebadd06893"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Trong SMTP DATA, một dòng chỉ chứa dấu chấm kết thúc nội dung; dot-stuffing được gỡ bằng cách bỏ một dấu chấm đầu ở các dòng đã escape. Giới hạn SIZE giúp máy chủ tránh cấp phát hoặc lưu trữ thư vượt khả năng.",
+    "keywords": [
+      "SMTP DATA",
+      "dot-stuffing",
+      "SIZE extension"
+    ],
+    "confusionNote": "Dấu chấm chỉ kết thúc khi đứng riêng trên một dòng theo đúng quy tắc CRLF, không phải ở bất kỳ vị trí nào."
+  },
+  {
+    "id": "64972a98-4fb4-4f9b-b647-9d76b5236de5",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 8,
+    "topic": "RMI - Java (TH3)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những nguyên nhân nào có thể khiến việc truyền tham số trong một lời gọi RMI thất bại?",
+    "options": [
+      {
+        "id": "a5862958-1209-42d7-8e39-537ac20f5139",
+        "label": "A",
+        "text": "Client và server sử dụng cùng phiên bản của Remote interface"
+      },
+      {
+        "id": "fdfa96d5-3169-4073-817f-f0e74c719fb9",
+        "label": "B",
+        "text": "Đối tượng tham số không implement Serializable"
+      },
+      {
+        "id": "bc4491ae-99b8-498c-9e7b-324d31de0712",
+        "label": "C",
+        "text": "Lớp của đối tượng tham số không có sẵn trên classpath của phía nhận"
+      },
+      {
+        "id": "97492ecb-1d78-435c-bba3-6291180f027e",
+        "label": "D",
+        "text": "Kiểu dữ liệu tham số là kiểu nguyên thủy như int hoặc boolean"
+      }
+    ],
+    "correctOptionIds": [
+      "fdfa96d5-3169-4073-817f-f0e74c719fb9",
+      "bc4491ae-99b8-498c-9e7b-324d31de0712"
+    ],
+    "answerStatus": "verified",
+    "explanation": "Tham số không phải remote object thì phải Serializable, nếu không quá chình marshal ở phía gọi sẽ thất bại (B). Nếu phía nhận không có lớp của tham số trên classpath, việc giải tuần tự sẽ thất bại vì không tìm thấy lớp (C). Dùng cùng phiên bản interface và truyền kiểu nguyên thủy đều là trường hợp bình thường.",
+    "keywords": [
+      "RMI",
+      "Serializable",
+      "tham số"
+    ],
+    "confusionNote": "Thiếu Serializable gây lỗi khi marshal ở phía gửi, còn thiếu lớp trên classpath gây lỗi khi unmarshal ở phía nhận."
+  },
+  {
+    "id": "d9dec816-6fe0-43c6-bdfb-4bf5bd9d78d9",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 9,
+    "topic": "Webservice (SOAP)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những phát biểu nào sau đây đúng khi so sánh bảo mật SOAP (WS-Security) với REST (thường dựa vào HTTPS/OAuth)?",
+    "options": [
+      {
+        "id": "74aabeb0-b8b6-4019-97c2-7e4269adaaba",
+        "label": "A",
+        "text": "WS-Security cho phép bảo mật từng phần cụ thể của thông điệp XML thay vì toàn bộ kênh truyền"
+      },
+      {
+        "id": "d9947b60-b552-4720-aa5e-b55afea0e7ba",
+        "label": "B",
+        "text": "REST hoàn toàn không thể áp dụng bất kỳ cơ chế mã hóa nào cho dữ liệu truyền tải"
+      },
+      {
+        "id": "5767ef9e-16d5-48c7-8adc-63b9a58a9aa5",
+        "label": "C",
+        "text": "SOAP luôn có bảo mật yếu hơn REST trong mọi tình huống triển khai thực tế"
+      },
+      {
+        "id": "e257ddbc-f44c-4b4c-9e89-9c9717cfb335",
+        "label": "D",
+        "text": "WS-Security phù hợp hơn trong các kịch bản thông điệp đi qua nhiều trung gian cần bảo mật end-to-end"
+      }
+    ],
+    "correctOptionIds": [
+      "74aabeb0-b8b6-4019-97c2-7e4269adaaba",
+      "e257ddbc-f44c-4b4c-9e89-9c9717cfb335"
+    ],
+    "answerStatus": "verified",
+    "explanation": "WS-Security ký hoặc mã hóa ở mức thông điệp nên có thể bảo vệ riêng từng phần XML (A), và phần bảo vệ đó đi cùng thông điệp qua các trung gian (D). HTTPS chỉ bảo vệ từng chặng kết nối. B và C sai vì REST vẫn dùng được TLS hoặc mã hóa nội dung, và SOAP không mặc nhiên kém an toàn hơn.",
+    "keywords": [
+      "WS-Security",
+      "XML",
+      "HTTPS"
+    ],
+    "confusionNote": "HTTPS bảo vệ kênh truyền; WS-Security có thể bảo vệ thông điệp ở cấp nội dung."
+  },
+  {
+    "id": "c78eb2bf-2f41-4aae-aa9d-501ccee766d2",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 8,
+    "topic": "RMI - Java (TH3)",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Những vấn đề nào cần cân nhắc khi thiết kế hệ thống RMI có nhiều client đồng thời truy cập một remote object dùng chung?",
+    "options": [
+      {
+        "id": "153198a6-c4f9-40c3-88f0-dafdef79d319",
+        "label": "A",
+        "text": "Nguy cơ race condition nếu trạng thái nội bộ không được đồng bộ hóa đúng cách"
+      },
+      {
+        "id": "4319029e-111e-496f-b721-fe8833c59a7b",
+        "label": "B",
+        "text": "RMI tự động đảm bảo an toàn luồng (thread-safe) cho mọi remote object mà không cần lập chình viên can thiệp"
+      },
+      {
+        "id": "3a119e68-918d-492e-b1ec-bf82f94be6cc",
+        "label": "C",
+        "text": "Việc đồng bộ hóa luôn làm giảm tính đúng đắn của dữ liệu nên nên tránh hoàn toàn"
+      },
+      {
+        "id": "e2a34584-b9ee-41f5-b8e7-536a1de635cf",
+        "label": "D",
+        "text": "Hiệu năng có thể giảm nếu các phương thức bị khóa (synchronized) quá mức cần thiết"
+      }
+    ],
+    "correctOptionIds": [
+      "153198a6-c4f9-40c3-88f0-dafdef79d319",
+      "e2a34584-b9ee-41f5-b8e7-536a1de635cf"
+    ],
+    "answerStatus": "verified",
+    "explanation": "RMI có thể gọi phương thức trên cùng remote object từ nhiều luồng, nên trạng thái nội bộ cần được bảo vệ khỏi race condition. Khóa quá rộng hoặc giữ khóa lâu có thể làm giảm thông lượng.",
+    "keywords": [
+      "RMI",
+      "race condition",
+      "synchronized"
+    ],
+    "confusionNote": "RMI không tự bảo đảm mọi remote object an toàn luồng."
+  },
+  {
+    "id": "07320fa1-67c9-4d65-8455-17a6a97da906",
+    "questionType": "multipleChoice",
+    "difficulty": "Hard",
+    "chapter": 7,
+    "topic": "HTTP / FTP / SMTP",
+    "excluded": false,
+    "excludeReason": "",
+    "gistTopicCode": "",
+    "gistTopicTitle": "",
+    "gistGroup": "",
+    "gistGroupTitle": "",
+    "prompt": "Parser phản hồi IMAP trong demo client hoạt động sai thất thường. Chọn các yêu cầu đúng khi hiện thực.",
+    "options": [
+      {
+        "id": "24fc2bcb-eb42-437a-82c0-31ad6d378a14",
+        "label": "A",
+        "text": "Đọc phản hồi bằng readLine() là đủ cho mọi trường hợp"
+      },
+      {
+        "id": "d952eae1-7eb7-4fe1-a368-6c267e03849a",
+        "label": "B",
+        "text": "Mọi phản hồi untagged chắc chắn thuộc về lệnh vừa gửi"
+      },
+      {
+        "id": "f67ff0ae-b48d-4067-b9ff-c04f8fa69391",
+        "label": "C",
+        "text": "Phải xử lý literal {n} có thể chứa CRLF bên trong dữ liệu"
+      },
+      {
+        "id": "ce53f9bc-9c96-4f66-adf2-9eeb13084fbe",
+        "label": "D",
+        "text": "Server có thể gửi untagged (EXISTS, EXPUNGE) bất kỳ lúc nào, kể cả trước tagged response"
+      }
+    ],
+    "correctOptionIds": [
+      "f67ff0ae-b48d-4067-b9ff-c04f8fa69391",
+      "ce53f9bc-9c96-4f66-adf2-9eeb13084fbe"
+    ],
+    "answerStatus": "inferred",
+    "explanation": "Literal {n} báo trước n byte dữ liệu có thể chứa CRLF, nên parser phải đọc đúng n byte chứ không thể chỉ dùng readLine() (C). Server cũng có thể chủ động gửi phản hồi untagged như EXISTS hay EXPUNGE xen trước tagged response, nên không được coi mọi dòng untagged là kết quả của lệnh vừa gửi (D).",
+    "keywords": [
+      "IMAP literal",
+      "CRLF",
+      "parser"
+    ],
+    "confusionNote": "Đọc từng dòng không đủ để xử lý literal nhị phân hoặc nhiều dòng."
+  }
+]

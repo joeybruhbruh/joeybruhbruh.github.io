@@ -1,0 +1,96 @@
+{
+  "source": "https://thi.drakefamtax.id.vn/ live bundle",
+  "bankVersion": "2026-12-29.1035",
+  "totalQuestions": 1035,
+  "criteria": {
+    "length": "len(option.text.strip()) = characters incl. spaces; ties at max length count as 'not the longest' (correct option is not the unique longest).",
+    "1_single_not_longest": "ALL questions with exactly 1 correct option whose correct option is not the unique longest (core + out-of-bound). 431 = 256 core + 175 gist.",
+    "2_two_answers": "Core chapters 1-9 with exactly 2 correct options.",
+    "3_out_of_bound": "Out-of-bound (chapters 10-15 / gist) EXCLUDING type-1 questions. 305 = 66 two-answer + 43 three-answer + 196 one-answer whose correct option is the unique longest."
+  },
+  "buckets": {
+    "1_single_not_longest": {
+      "count": 431,
+      "core": 256,
+      "outOfBound": 175,
+      "strictlyShorterThanMax": 379,
+      "tiedForLongest": 52,
+      "byChapter": {
+        "1": 28,
+        "3": 25,
+        "4": 42,
+        "5": 17,
+        "6": 21,
+        "7": 47,
+        "8": 40,
+        "9": 36,
+        "10": 28,
+        "12": 88,
+        "13": 26,
+        "14": 1,
+        "15": 32
+      },
+      "byDifficulty": {
+        "Easy": 158,
+        "Hard": 80,
+        "Medium": 193
+      },
+      "byStatus": {
+        "inferred": 7,
+        "verified": 424
+      }
+    },
+    "2_two_answers": {
+      "count": 55,
+      "byChapter": {
+        "1": 6,
+        "3": 7,
+        "4": 8,
+        "5": 4,
+        "6": 6,
+        "7": 17,
+        "8": 4,
+        "9": 3
+      },
+      "byDifficulty": {
+        "Easy": 8,
+        "Hard": 14,
+        "Medium": 33
+      },
+      "byStatus": {
+        "inferred": 4,
+        "verified": 51
+      }
+    },
+    "3_out_of_bound": {
+      "count": 305,
+      "byChapter": {
+        "10": 41,
+        "11": 1,
+        "12": 160,
+        "13": 18,
+        "14": 1,
+        "15": 84
+      },
+      "byDifficulty": {
+        "Easy": 60,
+        "Hard": 88,
+        "Medium": 157
+      },
+      "byStatus": {
+        "inferred": 17,
+        "verified": 288
+      },
+      "byAnswerCount": {
+        "1": 196,
+        "2": 66,
+        "3": 43
+      }
+    }
+  },
+  "notInAnyBucket": {
+    "core_singleAnswer_correctIsUniqueLongest": 178,
+    "core_threeAnswerQuestions": 66
+  },
+  "indexHtml": "window.QUESTIONS now has 791: single 431, multi 55, excluded 305."
+}
