@@ -6,6 +6,7 @@
     "length": "Rendered width in px of option.text.strip() using the app's option font (Segoe UI regular 17px, matching .option font-size 1.0625rem on Windows); uppercase and wide glyphs count more than lowercase/narrow glyphs. Ties at max width count as 'not the longest' (correct option is not the unique longest).",
     "1_single_not_longest": "ALL questions with exactly 1 correct option whose correct option is not the unique longest by rendered width (core + out-of-bound), re-filtered with rendered width. 399 = 237 core + 162 gist.",
     "2_two_answers": "Core chapters 1-9 with exactly 2 correct options.",
+    "2_three_answers": "Core chapters 1-9 with exactly 3 correct options.",
     "3_out_of_bound": "Out-of-bound (chapters 10-15 / gist) EXCLUDING bucket 1 questions. 318 = 66 two-answer + 43 three-answer + 209 one-answer (196 original + 13 reclassified from bucket 1 by rendered width)."
   },
   "buckets": {
@@ -62,6 +63,28 @@
         "verified": 51
       }
     },
+    "2_three_answers": {
+      "count": 66,
+      "byChapter": {
+        "1": 4,
+        "3": 4,
+        "4": 6,
+        "5": 3,
+        "6": 4,
+        "7": 12,
+        "8": 16,
+        "9": 17
+      },
+      "byDifficulty": {
+        "Easy": 3,
+        "Hard": 33,
+        "Medium": 30
+      },
+      "byStatus": {
+        "inferred": 8,
+        "verified": 58
+      }
+    },
     "3_out_of_bound": {
       "count": 318,
       "byChapter": {
@@ -89,8 +112,7 @@
     }
   },
   "notInAnyBucket": {
-    "core_singleAnswer_correctIsUniqueLongest": 197,
-    "core_threeAnswerQuestions": 66
+    "core_singleAnswer_correctIsUniqueLongest": 197
   },
-  "indexHtml": "window.QUESTIONS now has 772: single 399, multi 55, excluded 318."
+  "indexHtml": "window.QUESTIONS now has 838: single 399, multi 121 (55 two-answer + 66 three-answer), excluded 318."
 }
